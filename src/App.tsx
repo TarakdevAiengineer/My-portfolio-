@@ -8,6 +8,7 @@ import { AiAgentsPricingSection } from './components/AiAgentsPricingSection';
 import { AiLabsSection } from './components/AiLabsSection';
 import { ArchitectureSection } from './components/ArchitectureSection';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
+import { ClientTrustSection } from './components/ClientTrustSection';
 import { ContactSection } from './components/ContactSection';
 import { CreativeChannelsSection } from './components/CreativeChannelsSection';
 import { Footer } from './components/Footer';
@@ -89,6 +90,7 @@ export default function App() {
             <IndustriesServedSection />
             <ProjectEstimator />
             <CreativeChannelsSection />
+            <ClientTrustSection />
             <ContactSection />
           </main>
           <Footer />

@@ -1,10 +1,12 @@
 import {
   ArrowUpRight,
+  Briefcase,
   CalendarCheck,
   Crown,
   Globe,
   Layers,
   ShoppingBag,
+  Store,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CONTACT_INFO } from '../data/portfolioData';
@@ -23,6 +25,24 @@ interface WebsiteBuildTier {
 }
 
 const WEBSITE_BUILD_TIERS: WebsiteBuildTier[] = [
+  {
+    id: 'essential-local-business',
+    title: 'Essential Local Business Website',
+    priceInr: 'Starting ₹7,000',
+    description:
+      'Fast, mobile-first 1-page website for any local business—shops, cafes, salons, clinics, gyms, or services—with price/service list, Google Maps pin, and direct Call & WhatsApp buttons.',
+    accent: 'cyan',
+    icon: Store,
+  },
+  {
+    id: 'complete-local-whatsapp',
+    title: 'Complete Local Business + WhatsApp Website',
+    priceInr: 'Starting ₹10,000',
+    description:
+      'Multi-section interactive website for growing local brands with browsable service/product/menu catalog, photo gallery, reviews, and instant WhatsApp orders, bookings, or quote requests.',
+    accent: 'blue',
+    icon: Briefcase,
+  },
   {
     id: 'landing-starter',
     title: 'Landing Page / Starter Business Site',

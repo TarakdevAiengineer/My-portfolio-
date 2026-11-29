@@ -65,7 +65,7 @@ export interface ServiceOffering {
   title: string;
   description: string;
   deliverables: string[];
-  icon: 'globe' | 'cpu' | 'server';
+  icon: 'globe' | 'smartphone' | 'cpu' | 'server';
 }
 
 export interface EstimatorProjectType {
@@ -579,6 +579,14 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
       'High-speed React & Cloudflare storefronts, SaaS portals, and custom admin dashboards.',
     deliverables: ['React + TypeScript SPA', 'Cloudflare Pages & Edge', 'Admin & Order Dashboards'],
     icon: 'globe',
+  },
+  {
+    id: 'android-ios-apps',
+    title: 'Android & iOS Mobile Apps',
+    description:
+      'Cross-platform mobile apps and installable web apps for Android & iOS—built for smooth performance, clean UI, and real business workflows.',
+    deliverables: ['Android + iOS', 'Cross-Platform', 'Store-Ready Builds'],
+    icon: 'smartphone',
   },
   {
     id: 'custom-ai-apps',

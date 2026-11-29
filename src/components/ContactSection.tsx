@@ -10,6 +10,7 @@ import {
   MessageCircle,
   Send,
   Server,
+  Smartphone,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
@@ -23,6 +24,7 @@ import { buildSmartEmailLink, getHireMeEmailLink } from '../utils/email';
 
 const SERVICE_ICONS = {
   globe: Globe,
+  smartphone: Smartphone,
   cpu: Cpu,
   server: Server,
 };
@@ -127,11 +129,18 @@ export function ContactSection() {
             </h2>
           </div>
 
-          {/* 3 Clean Service Cards */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {/* 4 Clean Service Cards */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICE_OFFERINGS.map((service, idx) => {
               const Icon = SERVICE_ICONS[service.icon];
-              const accent = idx === 0 ? 'cyan' : idx === 1 ? 'pink' : 'blue';
+              const accent =
+                idx === 0
+                  ? 'cyan'
+                  : idx === 1
+                    ? 'blue'
+                    : idx === 2
+                      ? 'pink'
+                      : 'blue';
               const iconColor =
                 accent === 'cyan'
                   ? 'text-[#00F0FF]'
