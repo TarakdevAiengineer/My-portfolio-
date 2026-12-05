@@ -1,37 +1,14 @@
-import { lazy, Suspense } from 'react';
 import { ArrowDownRight, ArrowUpRight, Cpu, Globe, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 import { HERO_PROOF_ITEMS } from '../data/portfolioData';
+import { HolographicReactorCanvas } from './HolographicReactorCanvas';
 import { SpotlightCard } from './SpotlightCard';
-
-const HolographicReactorCanvas = lazy(
-  () => import('./HolographicReactorCanvas'),
-);
 
 const PROOF_ICONS = {
   'live-platform': Globe,
   'ai-builds': Cpu,
   'cloud-security': ShieldCheck,
 };
-
-function ReactorCanvasFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative flex h-[320px] w-full items-center justify-center sm:h-[390px] lg:h-[460px]"
-    >
-      <div className="relative flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
-        <div className="absolute inset-0 rounded-full border border-[#00F0FF]/20" />
-        <div className="absolute inset-5 rounded-full border border-[#3B82F6]/30" />
-        <div className="absolute inset-12 rounded-full border border-[#00F0FF]/45 bg-[radial-gradient(circle,rgba(0,240,255,0.22)_0%,transparent_72%)]" />
-        <div className="h-5 w-5 rounded-full bg-[#00F0FF]/80 shadow-[0_0_28px_rgba(0,240,255,0.75)]" />
-      </div>
-      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 text-[11px] tracking-[0.2em] text-slate-400/75 uppercase whitespace-nowrap">
-        EDGE · REAL-TIME · MULTIMODAL
-      </div>
-    </div>
-  );
-}
 
 export function HeroSection() {
   return (
@@ -111,9 +88,7 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/45 to-transparent"
               />
-              <Suspense fallback={<ReactorCanvasFallback />}>
-                <HolographicReactorCanvas />
-              </Suspense>
+              <HolographicReactorCanvas />
             </div>
           </motion.div>
         </div>

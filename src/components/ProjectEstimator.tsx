@@ -36,11 +36,15 @@ interface ProjectTier {
 }
 
 type AddonId =
-  | 'domain-hosting-setup'
-  | 'interactive-3d-stage'
-  | 'auth-admin-dashboard'
-  | 'upi-payment-checkout'
-  | 'cloudflare-ai-backend';
+  | 'whatsapp-web-support-agent'
+  | 'rag-knowledge-qa-agent'
+  | 'seo-competitor-intel-agent'
+  | 'hr-recruitment-onboarding-agent'
+  | 'sales-closer-lead-agent'
+  | 'voice-receptionist-calling-agent'
+  | 'backoffice-accounts-billing-agent'
+  | 'autonomous-ecommerce-agent'
+  | 'custom-multi-agent-command-center';
 
 interface ProjectAddon {
   id: AddonId;
@@ -102,34 +106,59 @@ const PROJECT_TIERS: ProjectTier[] = [
 
 const OPTIONAL_ADDONS: ProjectAddon[] = [
   {
-    id: 'domain-hosting-setup',
-    label: 'Domain & Hosting Setup (Cloudflare SSL + DNS)',
-    inrMin: 2000,
-    inrMax: 2000,
+    id: 'whatsapp-web-support-agent',
+    label: '24/7 WhatsApp & Web Support Agent',
+    inrMin: 25000,
+    inrMax: 85000,
   },
   {
-    id: 'interactive-3d-stage',
-    label: 'Interactive 3D / WebGL Product Stage',
-    inrMin: 15000,
-    inrMax: 25000,
+    id: 'rag-knowledge-qa-agent',
+    label: 'RAG Knowledge Base & Document Q&A Agent',
+    inrMin: 45000,
+    inrMax: 150000,
   },
   {
-    id: 'auth-admin-dashboard',
-    label: 'Firebase Auth, Database & Admin Dashboard',
-    inrMin: 15000,
-    inrMax: 25000,
+    id: 'seo-competitor-intel-agent',
+    label: 'SEO, Market Research & Competitor Intel Agent',
+    inrMin: 60000,
+    inrMax: 180000,
   },
   {
-    id: 'upi-payment-checkout',
-    label: 'Automated UPI / Razorpay Checkout Integration',
-    inrMin: 10000,
-    inrMax: 18000,
+    id: 'hr-recruitment-onboarding-agent',
+    label: 'HR, Recruitment & Onboarding Agent',
+    inrMin: 75000,
+    inrMax: 200000,
   },
   {
-    id: 'cloudflare-ai-backend',
-    label: 'Cloudflare Workers API Proxy & AI Integration',
-    inrMin: 15000,
-    inrMax: 30000,
+    id: 'sales-closer-lead-agent',
+    label: 'Sales Closer & Lead Qualification Agent',
+    inrMin: 85000,
+    inrMax: 180000,
+  },
+  {
+    id: 'voice-receptionist-calling-agent',
+    label: 'AI Voice Receptionist & Calling Agent',
+    inrMin: 90000,
+    inrMax: 250000,
+  },
+  {
+    id: 'backoffice-accounts-billing-agent',
+    label: 'Back-Office, Accounts & Billing Automation Agent',
+    inrMin: 100000,
+    inrMax: 350000,
+  },
+  {
+    id: 'autonomous-ecommerce-agent',
+    label: 'Autonomous E-Commerce & Transactional Agent',
+    inrMin: 150000,
+    inrMax: 400000,
+  },
+  {
+    id: 'custom-multi-agent-command-center',
+    label: 'Custom Multi-Agent Command Center',
+    inrMin: 500000,
+    inrMax: 1500000,
+    plusSuffix: true,
   },
 ];
 
@@ -258,7 +287,7 @@ export function ProjectEstimator() {
     return [
       'Hi TAARAK.DEV, here is my project brief:',
       `• Core Package: ${selectedTier.label}`,
-      `• Optional Add-Ons: ${selectedFeaturesSummary}`,
+      `• Optional AI Agent Add-Ons: ${selectedFeaturesSummary}`,
       `• Delivery Speed: ${selectedSpeed.label} (${targetDeliveryText})`,
       `• Estimated Investment (INR): ${formattedTotalRange}`,
       `• 50% Deposit to Start (INR): ${formattedDepositRange}`,
@@ -353,8 +382,8 @@ export function ProjectEstimator() {
             </span>
 
             <div className="flex min-w-0 items-center justify-center rounded-xl bg-white/[0.03] px-2 py-1.5 text-center text-[11px] font-semibold text-slate-200 sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
-              <span className="truncate sm:hidden">2. Add-Ons</span>
-              <span className="hidden sm:inline">2. Optional Add-Ons</span>
+              <span className="truncate sm:hidden">2. AI Agents</span>
+              <span className="hidden sm:inline">2. Optional AI Agent Add-Ons</span>
             </div>
 
             <span
@@ -465,12 +494,12 @@ export function ProjectEstimator() {
                 </div>
               </div>
 
-              {/* STEP 2: Optional Add-Ons */}
+              {/* STEP 2: Optional AI Agent Add-Ons */}
               <div className="mt-8 border-t border-white/[0.08] pt-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#38bdf8] uppercase sm:text-xs">
                     <Sliders className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                    <span>Step 2 · Optional Add-Ons</span>
+                    <span>STEP 2 &bull; OPTIONAL AI AGENT ADD-ONS</span>
                   </div>
                   <span className="font-mono text-xs font-medium text-slate-400 tabular-nums">
                     {activeAddons.length} selected
@@ -665,7 +694,7 @@ export function ProjectEstimator() {
 
                 <div className="flex items-start justify-between gap-3">
                   <span className="shrink-0 text-slate-400">
-                    Optional Add-Ons
+                    AI Agent Add-Ons
                   </span>
                   <span className="text-right font-medium text-slate-200">
                     {selectedFeaturesSummary}

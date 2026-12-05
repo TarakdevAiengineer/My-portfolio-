@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Mic } from 'lucide-react';
-import voiceStudioImg from '../assets/images/project_tarak_verse_voice_1796427330473.jpg';
 import type { ServiceInquiryPreset } from './ContactSection';
 import { ObsidianServiceCard } from './flagship-previews/SurfaceCard';
+import { VoiceFrequencyVisualizer } from './VoiceFrequencyVisualizer';
 
 const VOICE_STUDIO_LIVE_URL = 'https://tarak-verse-voice-studio.pages.dev/';
 
@@ -108,25 +108,38 @@ export function VoiceStudioSpotlightCard({
           </div>
         </div>
 
-        {/* Right Editorial Visual Preview */}
-        <div className="relative min-h-[230px] overflow-hidden border-t border-white/[0.07] bg-[#05070B] lg:col-span-5 lg:min-h-full lg:border-t-0 lg:border-l">
-          <img
-            src={voiceStudioImg}
-            alt="Tarak Verse Voice Studio live neural audio platform preview"
-            loading="lazy"
-            className="h-full w-full object-cover object-center opacity-90 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/obsidian:scale-[1.03]"
-          />
+        {/* Right Real-Time 3D Voice Frequency Visualizer Preview */}
+        <div className="relative min-h-[250px] overflow-hidden border-t border-white/[0.07] bg-[#04070E] lg:col-span-5 lg:min-h-full lg:border-t-0 lg:border-l">
+          <VoiceFrequencyVisualizer />
+
+          {/* Edge Vignette & Seam Blend (strictly pointer-events-none) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-[#0A0E17]/20 to-transparent lg:bg-gradient-to-r lg:from-[#0A0E17]/75 lg:via-transparent lg:to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04070E]/85 via-transparent to-[#04070E]/20 lg:bg-gradient-to-r lg:from-[#0A0E17]/65 lg:via-transparent lg:to-transparent"
           />
-          <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-xl border border-white/[0.1] bg-[#05070B]/85 px-3.5 py-2 backdrop-blur-md">
-            <span className="truncate font-mono text-[11px] text-slate-300">
-              tarak-verse-voice-studio.pages.dev
-            </span>
-            <span className="shrink-0 font-mono text-[10px] font-semibold text-emerald-300">
-              200 OK
-            </span>
+
+          {/* Clickable Live URL Footer Bar */}
+          <div className="pointer-events-none absolute inset-x-4 bottom-4 z-20">
+            <a
+              href={VOICE_STUDIO_LIVE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/url pointer-events-auto relative z-20 flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/[0.12] bg-[#05070B]/85 px-3.5 py-2.5 text-slate-300 backdrop-blur-md transition-colors duration-150 hover:border-cyan-400/40 hover:text-cyan-300 active:border-cyan-300/60 active:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
+            >
+              <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[11px] transition-colors">
+                <span className="truncate">
+                  tarak-verse-voice-studio.pages.dev
+                </span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-150 group-hover/url:translate-x-0.5 group-hover/url:-translate-y-0.5 group-hover/url:text-cyan-300 group-active/url:text-cyan-200"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="shrink-0 font-mono text-[10px] font-semibold text-emerald-300">
+                200 OK
+              </span>
+            </a>
           </div>
         </div>
       </div>

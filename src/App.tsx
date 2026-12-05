@@ -5,7 +5,9 @@
 
 import { useState } from 'react';
 import { AboutSecuritySection } from './components/AboutSecuritySection';
+import { AiAgentsCatalogSection } from './components/AiAgentsCatalogSection';
 import { AiLabsSection } from './components/AiLabsSection';
+import { AiSquadShowcaseSection } from './components/AiSquadShowcaseSection';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import {
   ContactSection,
@@ -24,6 +26,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { SkillsSection } from './components/SkillsSection';
 import { Tarak3DStudioSection } from './components/Tarak3DStudioSection';
 import { TemplatesShowcaseSection } from './components/templates/TemplatesShowcaseSection';
+import { VoiceAutomationSystemsSection } from './components/VoiceAutomationSystemsSection';
 import { CurrencyProvider } from './context/CurrencyContext';
 import { FlagshipProject } from './data/portfolioData';
 
@@ -85,6 +88,7 @@ export default function App() {
 
           <main className="flex-1">
             <HeroSection />
+            <AiSquadShowcaseSection onSelectInquiry={handleSelectInquiry} />
             <Tarak3DStudioSection />
             <AiLabsSection
               onOpenProjectDemo={handleOpenProjectDemo}
@@ -96,10 +100,14 @@ export default function App() {
               onOpenCaseStudy={handleOpenCaseStudy}
             />
             <TemplatesShowcaseSection />
+            <VoiceAutomationSystemsSection
+              onSelectInquiry={handleSelectInquiry}
+            />
             <SkillsSection />
             <AboutSecuritySection />
             <FullStackPackagesSection onSelectInquiry={handleSelectInquiry} />
             <ProjectEstimator />
+            <AiAgentsCatalogSection onSelectInquiry={handleSelectInquiry} />
             <IndustriesServedSection />
             <CreativeChannelsSection />
             <ContactSection prefilledInquiry={prefilledInquiry} />
