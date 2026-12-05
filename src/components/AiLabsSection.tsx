@@ -6,9 +6,11 @@ import {
   ProjectAccentTheme,
 } from '../data/portfolioData';
 import { formatTimestamp } from '../utils/youtube';
+import type { ServiceInquiryPreset } from './ContactSection';
 import { DarkStarkShowcaseCard } from './DarkStarkShowcaseCard';
 import { ObsidianPhoneFrame } from './ObsidianPhoneFrame';
 import { SpotlightCard } from './SpotlightCard';
+import { VoiceStudioSpotlightCard } from './VoiceStudioSpotlightCard';
 
 interface AiLabsSectionProps {
   onOpenProjectDemo: (
@@ -17,6 +19,7 @@ interface AiLabsSectionProps {
     autoPlay?: boolean,
   ) => void;
   onOpenCaseStudy: (project: FlagshipProject) => void;
+  onSelectInquiry: (preset: ServiceInquiryPreset) => void;
 }
 
 const CARD_THEME: Record<
@@ -66,6 +69,7 @@ const CARD_THEME: Record<
 export function AiLabsSection({
   onOpenProjectDemo,
   onOpenCaseStudy,
+  onSelectInquiry,
 }: AiLabsSectionProps) {
   const darkStarkProject = FLAGSHIP_PROJECTS.find(
     (p) => p.id === 'dark-stark-smm',
@@ -244,13 +248,18 @@ export function AiLabsSection({
                 Flagship Builds &amp; Interactive Product Tours
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                AI &amp; Software Labs — Product Tours
+                Production Systems — Product Tours
               </h2>
             </div>
             <p className="max-w-md text-sm text-slate-400">
               Explore live production architecture, tap any obsidian 9:16 mobile frame,
               or open the slide-over Architecture &amp; Case Study drawer.
             </p>
+          </div>
+
+          {/* Live Featured SaaS Build: Tarak Verse Voice Studio */}
+          <div className="mb-7">
+            <VoiceStudioSpotlightCard onSelectInquiry={onSelectInquiry} />
           </div>
 
           {/* Primary AI Video Demo Project Cards (TarakVerse AI, J.A.R.V.I.S. AI) */}

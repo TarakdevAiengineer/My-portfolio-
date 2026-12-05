@@ -102,7 +102,7 @@ export const PROJECT_DEMO_VIDEOS = {
 } as const;
 
 export const CONTACT_INFO = {
-  email: 'batmanofgothamthegoat@gmail.com',
+  email: 'tarakdevp@gmail.com',
   whatsappNumber: '919059511206',
   whatsappDisplay: '+91 90595 11206',
   location: 'Hyderabad, Telangana, India · Available Worldwide Remote',
@@ -588,22 +588,6 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     deliverables: ['Android + iOS', 'Cross-Platform', 'Store-Ready Builds'],
     icon: 'smartphone',
   },
-  {
-    id: 'custom-ai-apps',
-    title: 'Custom AI Voice & Vision Apps',
-    description:
-      'Real-time multimodal AI assistants, support bots, and generative media web tools.',
-    deliverables: ['Live Voice & Camera Vision', 'Neural Bilingual TTS', 'Generative AI Studios'],
-    icon: 'cpu',
-  },
-  {
-    id: 'serverless-wallets',
-    title: 'Serverless API & Wallet Systems',
-    description:
-      'Secure Firebase authentication, real-time user credit/wallet systems, and protected Cloudflare Worker backends.',
-    deliverables: ['Zero-Key Edge Proxies', 'Firestore Credit Ledgers', 'Zap Payment Gateway & Admin Panel'],
-    icon: 'server',
-  },
 ];
 
 export const ESTIMATOR_PROJECT_TYPES: EstimatorProjectType[] = [
@@ -632,8 +616,8 @@ export const ESTIMATOR_PROJECT_TYPES: EstimatorProjectType[] = [
     id: 'ui-ux-redesign',
     label: 'UI/UX Redesign',
     subtitle: 'Dark-luxury architecture overhaul, responsive polish & 60fps performance pass',
-    minInr: 8000,
-    maxInr: 15000,
+    minInr: 10000,
+    maxInr: 18000,
   },
 ];
 

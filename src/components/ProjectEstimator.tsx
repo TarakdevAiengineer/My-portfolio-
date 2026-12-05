@@ -17,11 +17,10 @@ import { SpotlightCard } from './SpotlightCard';
 type DeliverySpeedId = 'standard' | 'priority';
 
 type ProjectTierId =
-  | 'landing-starter'
-  | 'booking-service'
-  | 'luxury-corporate'
-  | 'ecommerce-store'
-  | 'custom-webapp-saas';
+  | 'one-page-website'
+  | 'business-website'
+  | 'custom-interactive-3d'
+  | 'web-app-saas';
 
 interface ProjectTier {
   id: ProjectTierId;
@@ -37,17 +36,13 @@ interface ProjectTier {
 }
 
 type AddonId =
-  | 'whatsapp-web-support'
-  | 'rag-knowledge-qa'
-  | 'seo-competitor-intel'
-  | 'hr-recruitment-onboarding'
-  | 'sales-closer-qualification'
-  | 'ai-voice-receptionist'
-  | 'backoffice-billing-automation'
-  | 'autonomous-ecommerce'
-  | 'multi-agent-command-center';
+  | 'domain-hosting-setup'
+  | 'interactive-3d-stage'
+  | 'auth-admin-dashboard'
+  | 'upi-payment-checkout'
+  | 'cloudflare-ai-backend';
 
-interface AiAgentAddon {
+interface ProjectAddon {
   id: AddonId;
   label: string;
   inrMin: number;
@@ -57,120 +52,84 @@ interface AiAgentAddon {
 
 const PROJECT_TIERS: ProjectTier[] = [
   {
-    id: 'landing-starter',
-    label: 'Landing Page / Starter Site',
+    id: 'one-page-website',
+    label: 'One-Page Website (2 Revisions)',
+    badge: 'From ₹10,000',
+    badgeTone: 'cyan',
     subtitle:
-      'Fast, mobile-first single-page or 5-page site engineered for lead capture, instant WhatsApp CTA, and strong first impressions',
-    inrMin: 15000,
-    inrMax: 35000,
+      'High-converting single-page brand or launch website, responsive mobile-first UI, technical SEO, Cloudflare SSL, and WhatsApp & email lead routing',
+    inrMin: 10000,
+    inrMax: 15000,
     standardDelivery: '3–5 Days',
     expressDelivery: '2–3 Days',
   },
   {
-    id: 'booking-service',
-    label: 'Booking & Service Website',
-    badge: 'Most Popular',
-    badgeTone: 'cyan',
+    id: 'business-website',
+    label: 'Business Website (5 to 8 Pages)',
     subtitle:
-      'Built-in appointment scheduling, interactive service menus, project galleries, and automated WhatsApp/email booking confirmations',
-    inrMin: 40000,
-    inrMax: 150000,
+      'Multi-page company website or brand showcase with structured service pages, custom UI design, technical SEO + Schema.org, and fast Cloudflare Edge hosting',
+    inrMin: 25000,
+    inrMax: 45000,
     standardDelivery: '7–12 Days',
     expressDelivery: '4–7 Days',
   },
   {
-    id: 'luxury-corporate',
-    label: 'Custom Luxury / Corporate Website',
-    subtitle:
-      'Bespoke high-end UI/UX, multi-page brand architecture, fluid animations, technical SEO setup, and ultra-fast cloud deployment',
-    inrMin: 50000,
-    inrMax: 200000,
-    standardDelivery: '1–2 Weeks',
-    expressDelivery: '5–8 Days',
-  },
-  {
-    id: 'ecommerce-store',
-    label: 'E-Commerce & Online Store',
-    badge: 'D2C & Retail',
+    id: 'custom-interactive-3d',
+    label: 'Custom Interactive / 3D Site (Booking, Dashboards, 3D)',
+    badge: 'Most Popular',
     badgeTone: 'violet',
     subtitle:
-      'Complete online storefront with product catalogs, cart & checkout, UPI/card payment gateway integration, order tracking, and admin inventory control',
-    inrMin: 60000,
-    inrMax: 400000,
-    plusSuffix: true,
+      'Interactive booking systems, custom client dashboards, or real-time 3D WebGL showcases like CRUNCHX 3D with bespoke motion choreography',
+    inrMin: 50000,
+    inrMax: 100000,
     standardDelivery: '2–3 Weeks',
-    expressDelivery: '10–14 Days',
+    expressDelivery: '8–12 Days',
   },
   {
-    id: 'custom-webapp-saas',
-    label: 'Custom Web App / SaaS Portal',
-    badge: 'ENTERPRISE CUSTOM',
+    id: 'web-app-saas',
+    label: 'Web App / SaaS Starter / Custom Platform',
+    badge: 'Full-Stack',
     badgeTone: 'pink',
     subtitle:
-      'Full-stack web applications with secure user login, interactive dashboards, databases, custom API integrations, and proprietary business workflows',
-    inrMin: 250000,
-    inrMax: 600000,
+      'Production platforms like Tarak Verse Voice Studio & Dark Stark SMM with Cloudflare Workers backend, Firebase Auth/DB, credit billing & automated UPI checkout',
+    inrMin: 100000,
+    inrMax: 150000,
     plusSuffix: true,
-    standardDelivery: '4–8 Weeks',
-    expressDelivery: '3–5 Weeks',
+    standardDelivery: '3–6 Weeks',
+    expressDelivery: '2–4 Weeks',
   },
 ];
 
-const AI_AGENT_ADDONS: AiAgentAddon[] = [
+const OPTIONAL_ADDONS: ProjectAddon[] = [
   {
-    id: 'whatsapp-web-support',
-    label: '24/7 WhatsApp & Web Support Agent',
-    inrMin: 25000,
-    inrMax: 85000,
+    id: 'domain-hosting-setup',
+    label: 'Domain & Hosting Setup (Cloudflare SSL + DNS)',
+    inrMin: 2000,
+    inrMax: 2000,
   },
   {
-    id: 'rag-knowledge-qa',
-    label: 'RAG Knowledge & Document Q&A Agent',
-    inrMin: 45000,
-    inrMax: 150000,
+    id: 'interactive-3d-stage',
+    label: 'Interactive 3D / WebGL Product Stage',
+    inrMin: 15000,
+    inrMax: 25000,
   },
   {
-    id: 'seo-competitor-intel',
-    label: 'SEO & Competitor Intel Agent',
-    inrMin: 60000,
-    inrMax: 180000,
+    id: 'auth-admin-dashboard',
+    label: 'Firebase Auth, Database & Admin Dashboard',
+    inrMin: 15000,
+    inrMax: 25000,
   },
   {
-    id: 'hr-recruitment-onboarding',
-    label: 'HR, Recruitment & Onboarding Agent',
-    inrMin: 75000,
-    inrMax: 200000,
+    id: 'upi-payment-checkout',
+    label: 'Automated UPI / Razorpay Checkout Integration',
+    inrMin: 10000,
+    inrMax: 18000,
   },
   {
-    id: 'sales-closer-qualification',
-    label: 'Sales Closer & Lead Qualification Agent',
-    inrMin: 85000,
-    inrMax: 180000,
-  },
-  {
-    id: 'ai-voice-receptionist',
-    label: 'AI Voice Receptionist Agent',
-    inrMin: 90000,
-    inrMax: 250000,
-  },
-  {
-    id: 'backoffice-billing-automation',
-    label: 'Back-Office & Billing Automation Agent',
-    inrMin: 100000,
-    inrMax: 350000,
-  },
-  {
-    id: 'autonomous-ecommerce',
-    label: 'Autonomous E-Commerce & Transactional Agent',
-    inrMin: 150000,
-    inrMax: 400000,
-  },
-  {
-    id: 'multi-agent-command-center',
-    label: 'Custom Multi-Agent Command Center',
-    inrMin: 500000,
-    inrMax: 1500000,
-    plusSuffix: true,
+    id: 'cloudflare-ai-backend',
+    label: 'Cloudflare Workers API Proxy & AI Integration',
+    inrMin: 15000,
+    inrMax: 30000,
   },
 ];
 
@@ -203,7 +162,7 @@ function roundInr(amount: number): number {
 
 export function ProjectEstimator() {
   const [selectedTierId, setSelectedTierId] =
-    useState<ProjectTierId>('booking-service');
+    useState<ProjectTierId>('business-website');
   const [selectedAddonIds, setSelectedAddonIds] = useState<AddonId[]>([]);
   const [deliverySpeedId, setDeliverySpeedId] =
     useState<DeliverySpeedId>('standard');
@@ -233,7 +192,7 @@ export function ProjectEstimator() {
 
   const activeAddons = useMemo(
     () =>
-      AI_AGENT_ADDONS.filter((addon) => selectedAddonIds.includes(addon.id)),
+      OPTIONAL_ADDONS.filter((addon) => selectedAddonIds.includes(addon.id)),
     [selectedAddonIds],
   );
 
@@ -276,7 +235,7 @@ export function ProjectEstimator() {
     };
   }, [selectedTier, activeAddons, selectedSpeed]);
 
-  const isEnterpriseTier = selectedTier.id === 'custom-webapp-saas';
+  const isEnterpriseTier = selectedTier.id === 'web-app-saas';
   const formattedTotalRange = formatCurrencyRange(
     totalMin,
     totalMax,
@@ -291,19 +250,19 @@ export function ProjectEstimator() {
   );
 
   const selectedFeaturesSummary = useMemo(() => {
-    if (activeAddons.length === 0) return 'Core Website Scope Only';
+    if (activeAddons.length === 0) return 'Core Build Scope Only';
     return activeAddons.map((a) => a.label).join(', ');
   }, [activeAddons]);
 
   const briefText = useMemo(() => {
     return [
-      'Hi Tarak, here is my project brief from S.TARAK AI Labs:',
-      `• Project Type: ${selectedTier.label}`,
-      `• Optional AI Agent Add-Ons: ${selectedFeaturesSummary}`,
+      'Hi TAARAK.DEV, here is my project brief:',
+      `• Core Package: ${selectedTier.label}`,
+      `• Optional Add-Ons: ${selectedFeaturesSummary}`,
       `• Delivery Speed: ${selectedSpeed.label} (${targetDeliveryText})`,
       `• Estimated Investment (INR): ${formattedTotalRange}`,
       `• 50% Deposit to Start (INR): ${formattedDepositRange}`,
-      '• Ready for a quick 15-min call to lock exact scope and kick off.',
+      '• Terms: 50% upfront, 50% on delivery (Domain & hosting setup ₹2,000; optional monthly maintenance ₹1,500–₹5,000).',
     ].join('\n');
   }, [
     selectedTier.label,
@@ -316,10 +275,6 @@ export function ProjectEstimator() {
 
   const whatsappHref = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
     briefText,
-  )}`;
-
-  const enterpriseWhatsappHref = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
-    `Hi Tarak, I'm looking to scope a custom AI or enterprise SaaS architecture (INR) and would love to discuss requirements.`,
   )}`;
 
   const handleCopyBrief = async () => {
@@ -369,25 +324,25 @@ export function ProjectEstimator() {
         >
           {/* Clean Header */}
           <div className="mb-6 max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#00F0FF] uppercase sm:text-xs">
-              Transparent Build Configurator
+            <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#38bdf8] uppercase sm:text-xs">
+              TRANSPARENT BUILD CONFIGURATOR
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white leading-[1.12] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-white leading-[1.1] sm:text-4xl lg:text-5xl">
               Instant Project Estimator
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-              Configure your website package and optional autonomous AI agents
-              to calculate a unified, transparent INR ballpark estimate in
-              seconds.
+              Configure your website, interactive 3D showcase, or full-stack
+              SaaS platform (starting from ₹10,000) to calculate a transparent
+              INR ballpark estimate in seconds.
             </p>
           </div>
 
           {/* Zero-Clipping Responsive 3-Step Indicator Bar */}
-          <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-[#070B16]/85 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:flex sm:items-center sm:gap-3 sm:rounded-full sm:px-5 sm:py-2.5">
-            <div className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl bg-[#00F0FF]/[0.1] px-2 py-1.5 text-center text-[11px] font-semibold text-[#00F0FF] sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]" />
-              <span className="truncate sm:hidden">1. Website</span>
-              <span className="hidden sm:inline">1. Select Project Type</span>
+          <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-[#0A0E17]/85 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:flex sm:items-center sm:gap-3 sm:rounded-full sm:px-5 sm:py-2.5">
+            <div className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl bg-[#38bdf8]/[0.1] px-2 py-1.5 text-center text-[11px] font-semibold text-[#38bdf8] sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]" />
+              <span className="truncate sm:hidden">1. Core Build</span>
+              <span className="hidden sm:inline">1. Select Core Build</span>
             </div>
 
             <span
@@ -398,8 +353,8 @@ export function ProjectEstimator() {
             </span>
 
             <div className="flex min-w-0 items-center justify-center rounded-xl bg-white/[0.03] px-2 py-1.5 text-center text-[11px] font-semibold text-slate-200 sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
-              <span className="truncate sm:hidden">2. AI Agents</span>
-              <span className="hidden sm:inline">2. AI Agent Add-Ons</span>
+              <span className="truncate sm:hidden">2. Add-Ons</span>
+              <span className="hidden sm:inline">2. Optional Add-Ons</span>
             </div>
 
             <span
@@ -416,20 +371,20 @@ export function ProjectEstimator() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-            {/* Left 7 Columns: Unified Website Tiers, Optional AI Agent Add-Ons & Delivery Speed */}
+            {/* Left 7 Columns: Core Build Tiers, Optional Add-Ons & Delivery Speed */}
             <SpotlightCard
               accent="cyan"
               className="min-w-0 rounded-3xl p-5 sm:p-7 lg:col-span-7"
             >
-              {/* STEP 1: Select Project Type */}
+              {/* STEP 1: Select Core Build */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#00F0FF] uppercase sm:text-xs">
-                    <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Step 1 · Select Project Type</span>
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#38bdf8] uppercase sm:text-xs">
+                    <Layers className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Step 1 · Select Core Build</span>
                   </div>
-                  <span className="text-xs font-medium text-slate-400">
-                    5 Unified Website Tiers
+                  <span className="font-mono text-xs font-medium text-slate-400">
+                    4 Tiers · From ₹10,000
                   </span>
                 </div>
 
@@ -510,20 +465,20 @@ export function ProjectEstimator() {
                 </div>
               </div>
 
-              {/* STEP 2: Optional AI Agent Add-Ons (Matched to Non-Video AI Agents Pricing Grid) */}
+              {/* STEP 2: Optional Add-Ons */}
               <div className="mt-8 border-t border-white/[0.08] pt-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#818CF8] uppercase sm:text-xs">
-                    <Sliders className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Step 2 · Optional AI Agent Add-Ons</span>
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#38bdf8] uppercase sm:text-xs">
+                    <Sliders className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Step 2 · Optional Add-Ons</span>
                   </div>
-                  <span className="text-xs font-medium text-slate-400 tabular-nums">
+                  <span className="font-mono text-xs font-medium text-slate-400 tabular-nums">
                     {activeAddons.length} selected
                   </span>
                 </div>
 
                 <div className="mt-3.5 space-y-2.5">
-                  {AI_AGENT_ADDONS.map((addon) => {
+                  {OPTIONAL_ADDONS.map((addon) => {
                     const enabled = selectedAddonIds.includes(addon.id);
                     const priceRange = formatCurrencyRange(
                       addon.inrMin,
@@ -667,16 +622,17 @@ export function ProjectEstimator() {
                   {formattedTotalRange}
                 </div>
                 <div className="mt-3 border-t border-white/[0.08] pt-3 text-xs font-medium leading-relaxed text-slate-200 tabular-nums sm:text-sm">
-                  50% deposit to start{' '}
+                  50% upfront{' '}
                   <span className="whitespace-nowrap font-bold text-[#7DD3FC]">
                     ({formattedDepositRange})
                   </span>{' '}
-                  · 50% at launch.
+                  · 50% on delivery.
                 </div>
                 <p className="mt-3 border-t border-white/[0.06] pt-3 text-xs leading-relaxed text-slate-400">
-                  Note: Custom domains, third-party payment fees, cloud scaling,
-                  and ongoing AI API token usage are billed directly to the
-                  client&apos;s account. Monthly support retainers available.
+                  Domain &amp; hosting setup: ₹2,000 · Optional monthly
+                  maintenance &amp; edits: ₹1,500–₹5,000/mo. Third-party domain
+                  renewals, cloud/API usage, and payment gateway fees stay
+                  directly under client accounts.
                 </p>
               </div>
 
@@ -709,7 +665,7 @@ export function ProjectEstimator() {
 
                 <div className="flex items-start justify-between gap-3">
                   <span className="shrink-0 text-slate-400">
-                    AI Agent Add-Ons
+                    Optional Add-Ons
                   </span>
                   <span className="text-right font-medium text-slate-200">
                     {selectedFeaturesSummary}
@@ -783,14 +739,12 @@ export function ProjectEstimator() {
                 </AnimatePresence>
 
                 <p className="pt-1 text-center text-xs leading-relaxed text-slate-400">
-                  Need a custom multi-tenant AI or SaaS architecture?{' '}
+                  Need a custom multi-tenant SaaS or mobile architecture?{' '}
                   <a
-                    href={enterpriseWhatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-[#00F0FF] underline decoration-[#00F0FF]/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                    href="#contact"
+                    className="font-semibold text-[#38bdf8] underline decoration-[#38bdf8]/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
                   >
-                    Tap WhatsApp to scope it directly.
+                    Start a direct scope inquiry below.
                   </a>
                 </p>
               </div>

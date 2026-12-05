@@ -50,54 +50,51 @@ export function HeroSection() {
             className="lg:col-span-7"
           >
             {/* Top Status Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] px-3.5 py-1.5 backdrop-blur-md">
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] px-3 py-1.5 backdrop-blur-md sm:gap-2.5 sm:px-3.5">
+              <span className="relative flex h-2 w-2 shrink-0 sm:h-2.5 sm:w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399]" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399] sm:h-2.5 sm:w-2.5" />
               </span>
-              <span className="text-[11px] font-medium tracking-[0.12em] text-emerald-300">
-                AVAILABLE FOR FULL-STACK WEB &amp; AI PROJECTS
+              <span className="font-mono text-[10px] font-medium tracking-[0.11em] text-emerald-300 whitespace-nowrap sm:text-[11px] sm:tracking-[0.12em]">
+                AVAILABLE FOR SELECT PROJECTS
               </span>
             </div>
 
             {/* Main Headline */}
             <h1 className="mt-6 text-5xl font-extrabold tracking-[-0.04em] leading-[0.95] sm:text-7xl md:text-8xl">
-              <span className="text-white">TARAK</span>
-              <span className="text-[#00f0ff] [text-shadow:0_0_24px_rgba(0,240,255,0.32)]">
-                .DEV
-              </span>
+              <span className="text-white">TAARAK</span>
+              <span className="text-[#38bdf8]">.DEV</span>
             </h1>
 
-            {/* Electric Cyan-to-Blue Gradient Subtitle */}
-            <p className="mt-4 text-xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] via-[#4CC2FF] to-[#3B82F6] sm:text-2xl lg:text-[1.75rem]">
-              Full-Stack Web, App &amp; AI Engineer
+            {/* Subtitle */}
+            <p className="mt-4 text-xl font-semibold tracking-[-0.02em] text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#f8fafc] sm:text-2xl lg:text-[1.75rem]">
+              Full-Stack Web, Mobile App (iOS/Android) &amp; Systems Engineer
             </p>
 
             {/* Subheadline */}
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-[17px]">
-              I engineer fast, secure serverless web platforms, custom payment &amp; admin
-              dashboards, and real-time multimodal AI assistants using React, Cloudflare Edge,
-              and Firebase.
+              Engineering high-speed custom web platforms, iOS &amp; Android
+              apps, real-time 3D product showcases, secure UPI payment
+              infrastructure, and 24/7 voice automation systems on React,
+              Cloudflare Edge, and Firebase.
             </p>
 
             {/* Primary Action Buttons */}
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <a
-                href="https://crunchxdemo.pages.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#3B82F6] px-6 py-3 text-sm font-semibold text-[#04060C] shadow-[0_0_28px_rgba(0,240,255,0.32)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_0_38px_rgba(0,240,255,0.52)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#04060C]"
+                href="#ai-labs"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#38bdf8] px-6 py-3 text-sm font-semibold text-[#05070B] transition-all duration-200 hover:bg-[#7dd3fc] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070B]"
               >
-                <span>Explore Live 3D Build</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span>Explore Live Builds</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-lg transition-all duration-200 hover:border-[#00F0FF]/50 hover:bg-white/[0.08] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]/70"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#0A0E17]/80 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-lg transition-all duration-200 hover:border-[#38bdf8]/45 hover:bg-white/[0.06] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]/70"
               >
                 <span>Start a Project</span>
-                <ArrowDownRight className="h-4 w-4 text-[#00F0FF]" aria-hidden="true" />
+                <ArrowDownRight className="h-4 w-4 text-[#38bdf8]" strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
           </motion.div>

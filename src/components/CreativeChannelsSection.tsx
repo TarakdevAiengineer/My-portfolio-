@@ -463,7 +463,7 @@ export function CreativeChannelsSection() {
                       {SOCIAL_LINKS.instagram.handle}
                     </h3>
                     <p className="text-xs font-medium text-slate-400">
-                      S.TARAK · Engineering &amp; Visual Lab
+                      TAARAK.DEV · Engineering &amp; Visual Lab
                     </p>
                   </div>
                 </div>

@@ -6,22 +6,16 @@ import {
   CreditCard,
   ExternalLink,
   Globe,
-  Layers,
-  MessageCircle,
   Package,
   ScanLine,
   ShieldCheck,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { CONTACT_INFO } from '../data/portfolioData';
 import { SpotlightCard } from './SpotlightCard';
 
 const CrunchxPouch3DStage = lazy(() => import('./CrunchxPouch3DStage'));
 
 const CRUNCHX_LIVE_URL = 'https://crunchxdemo.pages.dev/';
-
-const CUSTOM_WEBSITE_WHATSAPP_MSG =
-  'Hey Tarak! I saw your Dark Stark SMM site and CRUNCHX 3D build (https://crunchxdemo.pages.dev/) and want to inquire about building a custom website.';
 
 interface CrunchxHighlight {
   id: string;
@@ -105,7 +99,11 @@ const HIGHLIGHT_ICONS = {
   shield: ShieldCheck,
 };
 
-export function Tarak3DStudioSection() {
+interface Tarak3DStudioSectionProps {
+  embedded?: boolean;
+}
+
+export function Tarak3DStudioSection({ embedded = false }: Tarak3DStudioSectionProps) {
   const [activeTabId, setActiveTabId] = useState<string>(
     CRUNCHX_HIGHLIGHTS[0].id,
   );
@@ -115,61 +113,9 @@ export function Tarak3DStudioSection() {
     CRUNCHX_HIGHLIGHTS[0];
   const ActiveHighlightIcon = HIGHLIGHT_ICONS[activeHighlight.icon];
 
-  // Uses the exact existing WhatsApp number already configured in CONTACT_INFO
-  const whatsappOrderHref = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
-    CUSTOM_WEBSITE_WHATSAPP_MSG,
-  )}`;
-
-  return (
-    <section
-      id="tarak3d-studio"
-      className="relative scroll-mt-24 py-16 sm:py-20 lg:py-24"
-    >
-      {/* Subtle controlled neon cyan + pink ambient studio bloom */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-12 -z-10 mx-auto h-[420px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,240,255,0.08)_0%,rgba(255,42,133,0.06)_48%,transparent_75%)] blur-3xl"
-      />
-
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {/* 1. Studio Divider & Header */}
-          <div className="flex flex-col items-center text-center">
-            <div className="flex w-full items-center gap-4">
-              <div
-                aria-hidden="true"
-                className="h-px flex-1 bg-gradient-to-r from-transparent via-[#00F0FF]/55 to-[#FF2A85]/45"
-              />
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/30 bg-[#080D1B]/90 px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] via-cyan-200 to-[#FF2A85] shadow-[0_0_24px_rgba(0,240,255,0.16)]">
-                TARAK3D WEB &amp; 3D STUDIO • CUSTOM BRAND BUILDS
-              </span>
-              <div
-                aria-hidden="true"
-                className="h-px flex-1 bg-gradient-to-l from-transparent via-[#FF2A85]/55 to-[#00F0FF]/45"
-              />
-            </div>
-
-            <h2 className="mt-7 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-              We Also Build High-Converting{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] via-[#60A5FA] to-[#FF2A85]">
-                2D &amp; 3D Websites
-              </span>
-            </h2>
-
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              From sleek modern business websites to interactive 3D WebGL D2C
-              {' '}storefronts—engineered from scratch to turn visitors into paying customers.
-            </p>
-          </div>
-
-          {/* 2. Featured Live 3D Flagship Showcase Card ("CRUNCHX 3D D2C Storefront") */}
-          <SpotlightCard accent="pink" className="mt-10 p-6 sm:p-8 lg:p-10">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+  const crunchxShowcaseCard = (
+    <SpotlightCard accent="pink" className={embedded ? 'p-6 sm:p-8 lg:p-10' : 'mt-10 p-6 sm:p-8 lg:p-10'}>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
               {/* Left 5 Columns: Live Interactive 3D WebGL Foil Pouch Stage */}
               <div className="flex flex-col lg:col-span-5">
                 <div className="relative flex-1 overflow-hidden rounded-2xl border border-white/12 bg-[#04060C] shadow-[0_18px_48px_rgba(0,0,0,0.65)]">
@@ -314,9 +260,7 @@ export function Tarak3DStudioSection() {
                   </a>
 
                   <a
-                    href={whatsappOrderHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#contact"
                     className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-[#FF2A85]/40 bg-[#FF2A85]/[0.1] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:border-[#FF2A85]/80 hover:bg-[#FF2A85]/20 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2A85]"
                   >
                     <span>Order a Custom Website</span>
@@ -326,6 +270,65 @@ export function Tarak3DStudioSection() {
               </div>
             </div>
           </SpotlightCard>
+  );
+
+  if (embedded) {
+    return (
+      <div id="tarak3d-studio" className="scroll-mt-24">
+        {crunchxShowcaseCard}
+      </div>
+    );
+  }
+
+  return (
+    <section
+      id="tarak3d-studio"
+      className="relative scroll-mt-24 py-16 sm:py-20 lg:py-24"
+    >
+      {/* Subtle controlled neon cyan + pink ambient studio bloom */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-12 -z-10 mx-auto h-[420px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,240,255,0.08)_0%,rgba(255,42,133,0.06)_48%,transparent_75%)] blur-3xl"
+      />
+
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {/* 1. Studio Divider & Header */}
+          <div className="flex flex-col items-center text-center">
+            <div className="flex w-full items-center gap-4">
+              <div
+                aria-hidden="true"
+                className="h-px flex-1 bg-gradient-to-r from-transparent via-[#00F0FF]/55 to-[#FF2A85]/45"
+              />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/30 bg-[#080D1B]/90 px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] via-cyan-200 to-[#FF2A85] shadow-[0_0_24px_rgba(0,240,255,0.16)]">
+                TARAK3D WEB &amp; 3D STUDIO • CUSTOM BRAND BUILDS
+              </span>
+              <div
+                aria-hidden="true"
+                className="h-px flex-1 bg-gradient-to-l from-transparent via-[#FF2A85]/55 to-[#00F0FF]/45"
+              />
+            </div>
+
+            <h2 className="mt-7 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+              We Also Build High-Converting{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] via-[#60A5FA] to-[#FF2A85]">
+                2D &amp; 3D Websites
+              </span>
+            </h2>
+
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              From sleek modern business websites to interactive 3D WebGL D2C
+              {' '}storefronts—engineered from scratch to turn visitors into paying customers.
+            </p>
+          </div>
+
+          {/* 2. Featured Live 3D Flagship Showcase Card ("CRUNCHX 3D D2C Storefront") */}
+          {crunchxShowcaseCard}
 
           {/* 3. Web & 3D Development Capabilities Grid (3 Compact Cards — No Fixed Price Walls) */}
           <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -361,36 +364,6 @@ export function Tarak3DStudioSection() {
               );
             })}
           </div>
-
-          {/* 4. Direct WhatsApp Project CTA Bar */}
-          <SpotlightCard accent="cyan" className="mt-6 p-5 sm:p-6">
-            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-              <div className="flex items-start gap-3.5 sm:items-center">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 text-[#00F0FF]">
-                  <Layers className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-base font-bold text-white sm:text-lg">
-                    Want a custom website or 3D storefront like CRUNCHX for your brand?
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    Direct founder consultation · Custom 2D, 3D WebGL &amp; full-stack builds
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={whatsappOrderHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/15 px-6 py-3 text-sm font-semibold text-emerald-100 shadow-[0_0_24px_rgba(16,185,129,0.18)] transition-all duration-200 hover:border-emerald-400/75 hover:bg-emerald-400/25 hover:text-white sm:w-auto whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-              >
-                <MessageCircle className="h-4 w-4 text-emerald-300" aria-hidden="true" />
-                <span>Chat on WhatsApp</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </SpotlightCard>
         </motion.div>
       </div>
     </section>
