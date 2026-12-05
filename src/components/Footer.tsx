@@ -31,6 +31,12 @@ export function Footer() {
             Deployed
           </a>
           <a
+            href="#built-apps"
+            className="transition-colors hover:text-[#38bdf8]"
+          >
+            Built Apps
+          </a>
+          <a
             href="#templates"
             className="transition-colors hover:text-[#38bdf8]"
           >

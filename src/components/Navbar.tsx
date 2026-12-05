@@ -5,11 +5,12 @@ import { AnimatePresence, motion } from 'motion/react';
 
 const NAV_LINKS = [
   { id: 'tarak3d-studio', index: '01', label: 'Flagship', micro: 'INTERACTIVE 3D', href: '#tarak3d-studio' },
-  { id: 'ai-labs', index: '02', label: 'Deployed', micro: 'LIVE SYSTEMS', href: '#ai-labs' },
-  { id: 'templates', index: '03', label: 'Websites', micro: 'CUSTOM BUILT', href: '#templates' },
-  { id: 'pricing', index: '04', label: 'Pricing', micro: 'FROM ₹10K', href: '#pricing' },
-  { id: 'estimator', index: '05', label: 'Estimate', micro: 'SCOPE BUILDER', href: '#estimator' },
-  { id: 'contact', index: '06', label: 'Contact', micro: 'DIRECT', href: '#contact' },
+  { id: 'ai-labs', index: '02', label: 'Deployed', micro: 'LIVE PRODUCTION', href: '#ai-labs' },
+  { id: 'built-apps', index: '03', label: 'Built Apps', micro: 'PROJECTS', href: '#built-apps' },
+  { id: 'templates', index: '04', label: 'Websites', micro: 'CUSTOM BUILT', href: '#templates' },
+  { id: 'pricing', index: '05', label: 'Pricing', micro: 'FROM ₹10K', href: '#pricing' },
+  { id: 'estimator', index: '06', label: 'Estimate', micro: 'SCOPE BUILDER', href: '#estimator' },
+  { id: 'contact', index: '07', label: 'Contact', micro: 'DIRECT', href: '#contact' },
 ] as const;
 
 type SectionId = (typeof NAV_LINKS)[number]['id'];
@@ -66,9 +67,7 @@ export function Navbar() {
 
     if (sectionElements.length === 0) return;
 
-    const visibleMap = new Map<SectionId, number>();
-
-    const updateFromScroll = () => {
+    const resolveActiveSection = () => {
       const scrollY = window.scrollY;
       const offset = 180;
       let current: SectionId = sectionElements[0].id;
@@ -80,7 +79,7 @@ export function Navbar() {
         }
       }
 
-      // If near the very bottom of the page, mark Contact ("Direct") active
+      // If near the very bottom of the page, mark Contact active
       if (
         window.innerHeight + scrollY >=
         document.documentElement.scrollHeight - 40
@@ -92,33 +91,12 @@ export function Navbar() {
     };
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.id as SectionId;
-          if (entry.isIntersecting) {
-            visibleMap.set(id, entry.intersectionRatio);
-          } else {
-            visibleMap.delete(id);
-          }
-        }
-
-        if (visibleMap.size > 0) {
-          let bestId: SectionId | null = null;
-          let bestRatio = -1;
-          for (const [id, ratio] of visibleMap.entries()) {
-            if (ratio > bestRatio) {
-              bestRatio = ratio;
-              bestId = id;
-            }
-          }
-          if (bestId) {
-            setActiveSection(bestId);
-          }
-        }
+      () => {
+        resolveActiveSection();
       },
       {
         rootMargin: '-18% 0px -45% 0px',
-        threshold: [0, 0.15, 0.35, 0.6],
+        threshold: [0, 0.1, 0.35, 0.6],
       },
     );
 
@@ -126,12 +104,12 @@ export function Navbar() {
       observer.observe(el);
     }
 
-    updateFromScroll();
-    window.addEventListener('scroll', updateFromScroll, { passive: true });
+    resolveActiveSection();
+    window.addEventListener('scroll', resolveActiveSection, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener('scroll', updateFromScroll);
+      window.removeEventListener('scroll', resolveActiveSection);
     };
   }, []);
 
@@ -240,17 +218,17 @@ export function Navbar() {
             />
           </div>
 
-          {/* Architectural Editorial Navigation Rows (Zero Clipped Descenders + Active Highlight) */}
+          {/* Architectural Editorial Navigation Rows (7 Items, Zero Clipped Descenders + Active Highlight) */}
           <nav
             aria-label="Primary Mobile Navigation"
-            className="relative z-10 flex flex-1 flex-col justify-center overflow-y-auto py-3"
+            className="relative z-10 flex flex-1 flex-col justify-center overflow-y-auto py-1.5"
           >
             <div className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
               {NAV_LINKS.map((link, idx) => {
                 const isActive = activeSection === link.id;
 
                 return (
-                  <div key={link.href} className="py-1">
+                  <div key={link.href} className="overflow-visible py-0.5">
                     <motion.a
                       href={link.href}
                       aria-current={isActive ? 'location' : undefined}
@@ -258,15 +236,15 @@ export function Navbar() {
                         e.preventDefault();
                         handleMobileNavigate(link.href, link.id);
                       }}
-                      initial={{ opacity: 0, y: 14 }}
+                      initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{
-                        duration: 0.32,
-                        delay: 0.03 + idx * 0.035,
+                        duration: 0.3,
+                        delay: 0.025 + idx * 0.03,
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      className={`group relative mx-3 flex min-h-[58px] items-center justify-between gap-3 rounded-xl px-4 py-2 transition-colors duration-150 active:bg-sky-400/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] ${
+                      className={`group relative mx-3 flex items-center justify-between gap-3 overflow-visible rounded-xl px-4 py-2.5 transition-colors duration-150 active:bg-sky-400/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] ${
                         isActive
                           ? 'border border-[rgba(56,189,248,0.30)] bg-sky-400/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_24px_-12px_rgba(56,189,248,0.45)]'
                           : 'border border-transparent hover:bg-white/[0.04]'
@@ -276,11 +254,11 @@ export function Navbar() {
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="pointer-events-none absolute top-2.5 bottom-2.5 left-0 w-[2px] rounded-full bg-[#38bdf8] shadow-[0_0_12px_#38bdf8]"
+                          className="pointer-events-none absolute top-2 bottom-2 left-0 w-[2px] rounded-full bg-[#38bdf8] shadow-[0_0_12px_#38bdf8]"
                         />
                       )}
 
-                      <span className="flex items-baseline gap-3.5">
+                      <span className="flex items-baseline gap-3 overflow-visible">
                         <span
                           className={`font-mono text-[11px] font-medium tracking-[0.06em] tabular-nums transition-colors duration-150 ${
                             isActive
@@ -291,7 +269,7 @@ export function Navbar() {
                           {link.index}
                         </span>
                         <span
-                          className={`font-display py-1.5 text-[24px] font-medium leading-[1.35] tracking-[-0.03em] antialiased transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] min-[390px]:text-[26px] ${
+                          className={`overflow-visible font-display py-0.5 text-[24px] font-medium leading-[1.35] tracking-[-0.03em] antialiased transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                             isActive
                               ? 'translate-x-[4px] text-[#38bdf8]'
                               : 'text-[#F8FAFC] group-hover:translate-x-[6px] group-hover:text-[#38bdf8] group-active:translate-x-[6px] group-active:text-[#38bdf8]'
@@ -303,7 +281,7 @@ export function Navbar() {
 
                       <span className="flex shrink-0 items-center gap-2">
                         <span
-                          className={`font-mono text-[10px] font-medium tracking-[0.14em] uppercase transition-colors duration-150 ${
+                          className={`font-mono text-[10px] font-medium tracking-[0.13em] uppercase transition-colors duration-150 ${
                             isActive
                               ? 'text-[#38bdf8]'
                               : 'text-[rgba(148,163,184,0.5)] group-hover:text-slate-300'
@@ -338,10 +316,10 @@ export function Navbar() {
               delay: 0.16,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="relative z-10 shrink-0 border-t border-white/[0.08] bg-[#05070B] px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+            className="relative z-10 shrink-0 border-t border-white/[0.08] bg-[#05070B] px-5 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))]"
           >
             {/* Status Line */}
-            <div className="mb-3.5 flex items-center justify-center gap-2">
+            <div className="mb-3 flex items-center justify-center gap-2">
               <span className="relative flex h-1.5 w-1.5 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
@@ -358,7 +336,7 @@ export function Navbar() {
                 e.preventDefault();
                 handleMobileNavigate('#contact', 'contact');
               }}
-              className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#F8FAFC] px-5 font-display text-sm font-semibold text-[#05070B] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-12px_rgba(248,250,252,0.28)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-white hover:shadow-[0_0_28px_rgba(248,250,252,0.24)] active:scale-[0.985] active:shadow-[0_0_32px_rgba(248,250,252,0.34)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070B]"
+              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#F8FAFC] px-5 font-display text-sm font-semibold text-[#05070B] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-12px_rgba(248,250,252,0.28)] transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-white hover:shadow-[0_0_28px_rgba(248,250,252,0.24)] active:scale-[0.985] active:shadow-[0_0_32px_rgba(248,250,252,0.34)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070B]"
             >
               <span>Start a Project</span>
               <ArrowUpRight
@@ -368,7 +346,7 @@ export function Navbar() {
               />
             </a>
 
-            <div className="mt-3 text-center">
+            <div className="mt-2.5 text-center">
               <a
                 href="mailto:tarakdevp@gmail.com"
                 className="inline-block font-mono text-[11px] tracking-[0.04em] text-slate-400 transition-colors duration-150 hover:text-[#38bdf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
@@ -399,7 +377,7 @@ export function Navbar() {
           {/* Desktop Nav Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-4 md:flex lg:gap-6"
+            className="hidden items-center gap-3 md:flex lg:gap-5"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -426,7 +404,7 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setActiveSection('contact')}
-              className="hidden min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#38bdf8] px-4 py-2 text-xs font-semibold text-[#05070B] transition-colors duration-150 hover:bg-[#7dd3fc] whitespace-nowrap shrink-0 sm:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
+              className="hidden min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#38bdf8] px-3.5 py-2 text-xs font-semibold text-[#05070B] transition-colors duration-150 hover:bg-[#7dd3fc] whitespace-nowrap shrink-0 sm:inline-flex lg:px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
             >
               <span>Start a Project</span>
               <ArrowUpRight

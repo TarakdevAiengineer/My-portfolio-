@@ -262,27 +262,30 @@ export function AiLabsSection({
             <VoiceStudioSpotlightCard onSelectInquiry={onSelectInquiry} />
           </div>
 
-          {/* Primary AI Video Demo Project Cards (TarakVerse AI, J.A.R.V.I.S. AI) */}
-          {primaryVideoProjects.length > 0 && (
-            <div className="mb-7 grid grid-cols-1 gap-7 lg:grid-cols-2">
-              {primaryVideoProjects.map(renderVideoProjectCard)}
-            </div>
-          )}
+          {/* Built Apps: Production Systems / Product Tours (TARAKVERSE AI, J.A.R.V.I.S. AI, Dark Stark SMM, JHON AI) */}
+          <div id="built-apps" className="scroll-mt-24">
+            {/* Primary AI Video Demo Project Cards (TarakVerse AI, J.A.R.V.I.S. AI) */}
+            {primaryVideoProjects.length > 0 && (
+              <div className="mb-7 grid grid-cols-1 gap-7 lg:grid-cols-2">
+                {primaryVideoProjects.map(renderVideoProjectCard)}
+              </div>
+            )}
 
-          {/* Flagship Live Production Showcase Card (Dark Stark SMM — No Demo Video) */}
-          {darkStarkProject && (
-            <DarkStarkShowcaseCard
-              project={darkStarkProject}
-              onOpenCaseStudy={onOpenCaseStudy}
-            />
-          )}
+            {/* Flagship Live Production Showcase Card (Dark Stark SMM — No Demo Video) */}
+            {darkStarkProject && (
+              <DarkStarkShowcaseCard
+                project={darkStarkProject}
+                onOpenCaseStudy={onOpenCaseStudy}
+              />
+            )}
 
-          {/* Additional AI Video Demo Project Cards */}
-          {secondaryVideoProjects.length > 0 && (
-            <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
-              {secondaryVideoProjects.map(renderVideoProjectCard)}
-            </div>
-          )}
+            {/* Additional AI Video Demo Project Cards */}
+            {secondaryVideoProjects.length > 0 && (
+              <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
+                {secondaryVideoProjects.map(renderVideoProjectCard)}
+              </div>
+            )}
+          </div>
         </motion.div>
       </div>
     </section>
