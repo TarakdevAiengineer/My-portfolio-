@@ -194,7 +194,7 @@ export const LIVE_PLATFORM_TECH = [
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     id: 'tarakverse-ai',
-    orderNumber: '01',
+    orderNumber: '03',
     name: 'TARAKVERSE AI',
     exactMediaLabel:
       'TARAKVERSE AI — AI Creative Production Suite',
@@ -275,7 +275,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: 'jarvis-ai',
-    orderNumber: '02',
+    orderNumber: '04',
     name: 'J.A.R.V.I.S. AI',
     exactMediaLabel:
       'J.A.R.V.I.S. AI — Voice & Vision AI Assistant & Smart Home Hub',
@@ -356,7 +356,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: 'dark-stark-smm',
-    orderNumber: '03',
+    orderNumber: '05',
     name: 'Dark Stark SMM',
     exactMediaLabel:
       'Dark Stark SMM — Live Production Wallet, Order-Routing & Support Web Platform',
@@ -400,7 +400,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: 'jhon-ai',
-    orderNumber: '04',
+    orderNumber: '06',
     name: 'JHON AI',
     exactMediaLabel:
       'JHON AI — Real-Time Duplex Voice, Vision & Tactical Device Companion',

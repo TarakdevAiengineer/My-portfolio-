@@ -285,7 +285,7 @@ export function ProjectEstimator() {
 
   const briefText = useMemo(() => {
     return [
-      'Hi TAARAK.DEV, here is my project brief:',
+      'Hi TARAK.DEV, here is my project brief:',
       `• Core Package: ${selectedTier.label}`,
       `• Optional AI Agent Add-Ons: ${selectedFeaturesSummary}`,
       `• Delivery Speed: ${selectedSpeed.label} (${targetDeliveryText})`,
@@ -336,64 +336,53 @@ export function ProjectEstimator() {
   return (
     <section
       id="estimator"
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] py-16 sm:py-20 lg:py-24"
+      className="relative scroll-mt-24 overflow-hidden border-t border-[#E7E1D6] py-16 sm:py-20 lg:py-24"
     >
-      {/* Subtle Slow-Breathing Ambient Aura Behind Estimator */}
-      <div
-        aria-hidden="true"
-        className="section-ambient-aura pointer-events-none absolute top-28 left-1/2 -z-10 h-[460px] w-[min(92vw,920px)] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.075)_0%,rgba(139,92,246,0.07)_48%,transparent_76%)] blur-3xl"
-      />
-
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Clean Header */}
           <div className="mb-6 max-w-2xl">
-            <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#38bdf8] uppercase sm:text-xs">
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#8C6A36] uppercase">
               TRANSPARENT BUILD CONFIGURATOR
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-white leading-[1.1] sm:text-4xl lg:text-5xl">
-              Instant Project Estimator
+            <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] leading-[1.1] text-[#11100E] sm:text-4xl lg:text-5xl">
+              Instant Project{' '}
+              <em className="italic text-[#8C6A36]">Estimator</em>
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+            <p className="mt-3 text-sm font-medium leading-[1.6] text-[#3D3832] sm:text-[15px]">
               Configure your website, interactive 3D showcase, or full-stack
               SaaS platform (starting from ₹10,000) to calculate a transparent
               INR ballpark estimate in seconds.
             </p>
           </div>
 
-          {/* Zero-Clipping Responsive 3-Step Indicator Bar */}
-          <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-[#0A0E17]/85 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:flex sm:items-center sm:gap-3 sm:rounded-full sm:px-5 sm:py-2.5">
-            <div className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl bg-[#38bdf8]/[0.1] px-2 py-1.5 text-center text-[11px] font-semibold text-[#38bdf8] sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8]" />
+          {/* 3-Step Indicator Bar */}
+          <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_6px_18px_rgba(31,28,24,0.04)] sm:flex sm:items-center sm:gap-3 sm:rounded-full sm:px-5 sm:py-2.5">
+            <div className="flex min-w-0 items-center justify-center gap-1.5 rounded-xl bg-[#FAF8F3] px-2 py-1.5 text-center text-[11px] font-semibold text-[#11100E] sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F5C46]" />
               <span className="truncate sm:hidden">1. Core Build</span>
               <span className="hidden sm:inline">1. Select Core Build</span>
             </div>
 
-            <span
-              aria-hidden="true"
-              className="hidden shrink-0 text-slate-600 sm:inline"
-            >
-              ·
+            <span aria-hidden="true" className="hidden shrink-0 text-[#C8B08A] sm:inline">
+              &middot;
             </span>
 
-            <div className="flex min-w-0 items-center justify-center rounded-xl bg-white/[0.03] px-2 py-1.5 text-center text-[11px] font-semibold text-slate-200 sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
+            <div className="flex min-w-0 items-center justify-center rounded-xl bg-[#FAF8F3]/60 px-2 py-1.5 text-center text-[11px] font-medium text-[#3D3832] sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
               <span className="truncate sm:hidden">2. AI Agents</span>
               <span className="hidden sm:inline">2. Optional AI Agent Add-Ons</span>
             </div>
 
-            <span
-              aria-hidden="true"
-              className="hidden shrink-0 text-slate-600 sm:inline"
-            >
-              ·
+            <span aria-hidden="true" className="hidden shrink-0 text-[#C8B08A] sm:inline">
+              &middot;
             </span>
 
-            <div className="flex min-w-0 items-center justify-center rounded-xl bg-white/[0.03] px-2 py-1.5 text-center text-[11px] font-semibold text-slate-200 sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
+            <div className="flex min-w-0 items-center justify-center rounded-xl bg-[#FAF8F3]/60 px-2 py-1.5 text-center text-[11px] font-medium text-[#3D3832] sm:justify-start sm:bg-transparent sm:p-0 sm:text-xs">
               <span className="truncate sm:hidden">3. Speed</span>
               <span className="hidden sm:inline">3. Delivery &amp; Brief</span>
             </div>
@@ -408,12 +397,12 @@ export function ProjectEstimator() {
               {/* STEP 1: Select Core Build */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#38bdf8] uppercase sm:text-xs">
-                    <Layers className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                    <span>Step 1 · Select Core Build</span>
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#8C6A36] uppercase sm:text-xs">
+                    <Layers className="h-4 w-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
+                    <span>Step 1 &middot; Select Core Build</span>
                   </div>
-                  <span className="font-mono text-xs font-medium text-slate-400">
-                    4 Tiers · From ₹10,000
+                  <span className="font-mono text-xs font-medium text-[#3D3832]">
+                    4 Tiers &middot; From ₹10,000
                   </span>
                 </div>
 
@@ -433,31 +422,29 @@ export function ProjectEstimator() {
                         type="button"
                         onClick={() => setSelectedTierId(tier.id)}
                         aria-pressed={isSelected}
-                        className={`flex min-h-[48px] w-full min-w-0 flex-col items-start justify-between rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
+                        className={`flex min-h-[48px] w-full min-w-0 flex-col items-start justify-between rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E] ${
                           isSelected
-                            ? 'border-[#38BDF8]/60 bg-gradient-to-br from-[#00F0FF]/[0.11] via-[#3B82F6]/[0.07] to-[#8B5CF6]/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_32px_-12px_rgba(0,240,255,0.34)]'
-                            : 'border-white/10 bg-white/[0.025] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-[#818CF8]/35 hover:bg-white/[0.05]'
+                            ? 'border-[#1F1C18] bg-[#FFFDF9] shadow-[0_8px_22px_rgba(31,28,24,0.08)] ring-1 ring-[#11100E]/10'
+                            : 'border-[#E7E1D6] bg-[#FAF8F3] hover:border-[#C8B08A] hover:bg-white'
                         }`}
                       >
                         <div className="flex w-full items-start justify-between gap-3">
                           <div className="min-w-0 flex-1">
                             {tier.badge && (
                               <span
-                                className={`mb-1.5 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] uppercase ${
-                                  tier.badgeTone === 'pink'
-                                    ? 'border-[#EC4899]/45 bg-[#EC4899]/14 text-[#F472B6]'
-                                    : tier.badgeTone === 'violet'
-                                      ? 'border-violet-400/45 bg-violet-500/15 text-violet-300'
-                                      : 'border-[#00F0FF]/45 bg-[#00F0FF]/12 text-[#00F0FF]'
+                                className={`mb-1.5 inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] uppercase ${
+                                  tier.badgeTone === 'violet'
+                                    ? 'border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] text-[#1F5C46]'
+                                    : 'border-[#C8B08A]/50 bg-white text-[#8C6A36]'
                                 }`}
                               >
                                 {tier.badge}
                               </span>
                             )}
-                            <div className="text-base font-semibold leading-snug text-white sm:text-lg">
+                            <div className="font-display text-base font-semibold leading-snug text-[#11100E] sm:text-lg">
                               {tier.label}
                             </div>
-                            <p className="mt-1.5 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#3D3832]">
                               {tier.subtitle}
                             </p>
                           </div>
@@ -465,24 +452,21 @@ export function ProjectEstimator() {
                           <span
                             className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
                               isSelected
-                                ? 'border-[#00F0FF] bg-[#00F0FF] text-[#04060C] shadow-[0_0_12px_rgba(0,240,255,0.6)]'
-                                : 'border-white/20 bg-transparent'
+                                ? 'border-[#1F1C18] bg-[#11100E] text-white'
+                                : 'border-[#DDD5C7] bg-white'
                             }`}
                           >
                             {isSelected && (
-                              <Check
-                                className="h-3 w-3 stroke-[3]"
-                                aria-hidden="true"
-                              />
+                              <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
                             )}
                           </span>
                         </div>
 
-                        <div className="mt-3.5 flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-white/[0.07] pt-3 tabular-nums">
-                          <span className="text-base font-bold text-white sm:text-lg">
+                        <div className="mt-3.5 flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#E7E1D6] pt-3 tabular-nums">
+                          <span className="font-mono text-base font-bold text-[#11100E] sm:text-lg">
                             {tierRange}
                           </span>
-                          <span className="text-xs font-medium text-slate-400 sm:text-sm">
+                          <span className="font-mono text-xs font-medium text-[#3D3832]">
                             {deliverySpeedId === 'priority'
                               ? `${tier.expressDelivery} (Express)`
                               : tier.standardDelivery}
@@ -495,13 +479,13 @@ export function ProjectEstimator() {
               </div>
 
               {/* STEP 2: Optional AI Agent Add-Ons */}
-              <div className="mt-8 border-t border-white/[0.08] pt-6">
+              <div className="mt-8 border-t border-[#E7E1D6] pt-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#38bdf8] uppercase sm:text-xs">
-                    <Sliders className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#8C6A36] uppercase sm:text-xs">
+                    <Sliders className="h-4 w-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
                     <span>STEP 2 &bull; OPTIONAL AI AGENT ADD-ONS</span>
                   </div>
-                  <span className="font-mono text-xs font-medium text-slate-400 tabular-nums">
+                  <span className="font-mono text-xs font-medium text-[#3D3832] tabular-nums">
                     {activeAddons.length} selected
                   </span>
                 </div>
@@ -523,37 +507,35 @@ export function ProjectEstimator() {
                         role="switch"
                         aria-checked={enabled}
                         onClick={() => toggleAddon(addon.id)}
-                        className={`flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
+                        className={`flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E] ${
                           enabled
-                            ? 'border-[#38BDF8]/50 bg-gradient-to-r from-[#00F0FF]/[0.09] to-[#8B5CF6]/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_24px_-12px_rgba(0,240,255,0.3)]'
-                            : 'border-white/10 bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.05]'
+                            ? 'border-[#1F1C18] bg-[#FFFDF9] shadow-[0_6px_16px_rgba(31,28,24,0.06)]'
+                            : 'border-[#E7E1D6] bg-[#FAF8F3] hover:border-[#C8B08A] hover:bg-white'
                         }`}
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold leading-snug text-white sm:text-[15px]">
+                          <div className="text-sm font-semibold leading-snug text-[#11100E] sm:text-[15px]">
                             {addon.label}
                           </div>
-                          <div className="mt-1 text-xs font-semibold tabular-nums sm:text-sm">
-                            <span className="text-[#7DD3FC]">
-                              +{priceRange}
-                            </span>
+                          <div className="mt-1 font-mono text-xs font-semibold text-[#1F5C46] tabular-nums">
+                            +{priceRange}
                           </div>
                         </div>
 
-                        {/* Uniform Smooth Toggle Switch */}
+                        {/* Smooth Toggle Switch */}
                         <span
                           aria-hidden="true"
                           className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-all duration-200 ${
                             enabled
-                              ? 'border-[#00F0FF]/65 bg-gradient-to-r from-[#00F0FF] to-[#818CF8] shadow-[0_0_14px_rgba(0,240,255,0.45)]'
-                              : 'border-white/15 bg-[#050814]'
+                              ? 'border-[#1F1C18] bg-[#11100E]'
+                              : 'border-[#DDD5C7] bg-[#EFECE4]'
                           }`}
                         >
                           <span
                             className={`inline-block h-4 w-4 rounded-full shadow-sm transition-transform duration-200 ${
                               enabled
-                                ? 'translate-x-[22px] bg-[#04060C]'
-                                : 'translate-x-[3px] bg-slate-400'
+                                ? 'translate-x-[22px] bg-white'
+                                : 'translate-x-[3px] bg-[#6B655D]'
                             }`}
                           />
                         </span>
@@ -564,10 +546,10 @@ export function ProjectEstimator() {
               </div>
 
               {/* STEP 3: Delivery Speed */}
-              <div className="mt-8 border-t border-white/[0.08] pt-6">
-                <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-[#00F0FF] uppercase sm:text-xs">
+              <div className="mt-8 border-t border-[#E7E1D6] pt-6">
+                <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#8C6A36] uppercase sm:text-xs">
                   <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Step 3 · Delivery Speed</span>
+                  <span>Step 3 &middot; Delivery Speed</span>
                 </div>
 
                 <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -584,36 +566,36 @@ export function ProjectEstimator() {
                         type="button"
                         onClick={() => setDeliverySpeedId(speed.id)}
                         aria-pressed={isSelected}
-                        className={`flex min-h-[48px] min-w-0 flex-col items-start rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
+                        className={`flex min-h-[48px] min-w-0 flex-col items-start rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E] ${
                           isSelected
-                            ? 'border-[#38BDF8]/60 bg-gradient-to-br from-[#00F0FF]/[0.11] to-[#8B5CF6]/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_26px_-10px_rgba(0,240,255,0.28)]'
-                            : 'border-white/10 bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.05]'
+                            ? 'border-[#1F1C18] bg-[#FFFDF9] shadow-[0_8px_20px_rgba(31,28,24,0.07)]'
+                            : 'border-[#E7E1D6] bg-[#FAF8F3] hover:border-[#C8B08A] hover:bg-white'
                         }`}
                       >
                         <div className="flex w-full items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-base font-semibold text-white">
+                          <span className="inline-flex items-center gap-1.5 font-display text-base font-semibold text-[#11100E]">
                             {speed.id === 'priority' && (
                               <Zap
-                                className="h-3.5 w-3.5 text-[#00F0FF]"
+                                className="h-3.5 w-3.5 text-[#8C6A36]"
                                 aria-hidden="true"
                               />
                             )}
                             <span>{speed.label}</span>
                           </span>
                           <span
-                            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap ${
+                            className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.1em] uppercase whitespace-nowrap ${
                               speed.id === 'priority'
-                                ? 'border-[#00F0FF]/40 bg-[#00F0FF]/12 text-[#00F0FF]'
-                                : 'border-white/15 bg-white/[0.04] text-slate-300'
+                                ? 'border-[#C8B08A]/55 bg-[#FAF8F3] text-[#8C6A36]'
+                                : 'border-[#E7E1D6] bg-white text-[#3D3832]'
                             }`}
                           >
                             {speed.tag}
                           </span>
                         </div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#3D3832]">
                           {speed.detail}
                         </p>
-                        <span className="mt-2 text-xs font-semibold text-[#7DD3FC] tabular-nums">
+                        <span className="mt-2 font-mono text-xs font-semibold text-[#1F5C46] tabular-nums">
                           Est. Timeline: {etaPreview}
                         </span>
                       </button>
@@ -623,42 +605,40 @@ export function ProjectEstimator() {
               </div>
             </SpotlightCard>
 
-            {/* Right 5 Columns: 100% Reactive Live Estimate Summary */}
+            {/* Right 5 Columns: Reactive Live Estimate Summary */}
             <SpotlightCard
               accent="blue"
               className="min-w-0 rounded-3xl p-5 sm:p-7 lg:col-span-5 lg:sticky lg:top-24"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2">
-                  <span className="text-[11px] font-semibold tracking-[0.14em] text-slate-200 uppercase sm:text-xs">
-                    Live Estimate Summary
-                  </span>
-                </div>
+                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#8C6A36] uppercase sm:text-xs">
+                  Live Estimate Summary
+                </span>
 
                 {isEnterpriseTier && (
-                  <span className="inline-flex items-center rounded-full border border-[#EC4899]/40 bg-[#EC4899]/12 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#F9A8D4] uppercase">
+                  <span className="inline-flex items-center rounded-full border border-[#C8B08A]/55 bg-[#FAF8F3] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-[#8C6A36] uppercase">
                     Custom Architecture Scope
                   </span>
                 )}
               </div>
 
               {/* Dynamic Ballpark Investment Box */}
-              <div className="mt-5 rounded-2xl border border-[#38BDF8]/28 bg-[#040712]/90 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_0_34px_-16px_rgba(0,240,255,0.22)]">
-                <div className="text-[11px] font-semibold tracking-[0.14em] text-[#00F0FF] uppercase sm:text-xs">
+              <div className="mt-5 rounded-2xl border border-[#E7E1D6] bg-[#FAF8F3] p-5">
+                <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#8C6A36] uppercase">
                   Estimated Investment (INR)
                 </div>
-                <div className="mt-2 text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl sm:leading-tight">
+                <div className="mt-2 font-mono text-2xl font-medium tracking-tight text-[#11100E] tabular-nums sm:text-3xl sm:leading-tight">
                   {formattedTotalRange}
                 </div>
-                <div className="mt-3 border-t border-white/[0.08] pt-3 text-xs font-medium leading-relaxed text-slate-200 tabular-nums sm:text-sm">
+                <div className="mt-3 border-t border-[#E7E1D6] pt-3 text-xs font-medium leading-relaxed text-[#3D3832] tabular-nums sm:text-sm">
                   50% upfront{' '}
-                  <span className="whitespace-nowrap font-bold text-[#7DD3FC]">
+                  <span className="whitespace-nowrap font-mono font-bold text-[#1F5C46]">
                     ({formattedDepositRange})
                   </span>{' '}
-                  · 50% on delivery.
+                  &middot; 50% on delivery.
                 </div>
-                <p className="mt-3 border-t border-white/[0.06] pt-3 text-xs leading-relaxed text-slate-400">
-                  Domain &amp; hosting setup: ₹2,000 · Optional monthly
+                <p className="mt-3 border-t border-[#E7E1D6] pt-3 text-xs leading-relaxed text-[#3D3832]">
+                  Domain &amp; hosting setup: ₹2,000 &middot; Optional monthly
                   maintenance &amp; edits: ₹1,500–₹5,000/mo. Third-party domain
                   renewals, cloud/API usage, and payment gateway fees stay
                   directly under client accounts.
@@ -666,80 +646,80 @@ export function ProjectEstimator() {
               </div>
 
               {/* Ownership & Scope Protection Box */}
-              <div className="mt-4 rounded-2xl border border-white/10 bg-[#070D1D]/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <div className="mt-4 rounded-2xl border border-[#1F5C46]/20 bg-[#1F5C46]/[0.05] p-4">
                 <div className="flex items-start gap-2.5">
                   <ShieldCheck
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#00F0FF]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#1F5C46]"
                     aria-hidden="true"
                   />
-                  <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
-                    <span className="font-semibold text-white">
+                  <p className="text-xs leading-relaxed text-[#3D3832] sm:text-sm">
+                    <span className="font-semibold text-[#11100E]">
                       100% Source-Code Ownership &amp; Production Launch
                       Included
                     </span>{' '}
-                    — Final fixed milestone quote is locked after a free 15-min
+                    &mdash; Final fixed milestone quote is locked after a free 15-min
                     architecture call.
                   </p>
                 </div>
               </div>
 
               {/* Reactive Summary Breakdown */}
-              <div className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5 text-xs sm:text-sm">
+              <div className="mt-5 space-y-2.5 border-t border-[#E7E1D6] pt-5 text-xs sm:text-sm">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="shrink-0 text-slate-400">Project Type</span>
-                  <span className="text-right font-semibold text-white">
+                  <span className="shrink-0 text-[#3D3832]">Project Type</span>
+                  <span className="text-right font-semibold text-[#11100E]">
                     {selectedTier.label}
                   </span>
                 </div>
 
                 <div className="flex items-start justify-between gap-3">
-                  <span className="shrink-0 text-slate-400">
+                  <span className="shrink-0 text-[#3D3832]">
                     AI Agent Add-Ons
                   </span>
-                  <span className="text-right font-medium text-slate-200">
+                  <span className="text-right font-medium text-[#3D3832]">
                     {selectedFeaturesSummary}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-3">
-                  <span className="shrink-0 text-slate-400">
+                  <span className="shrink-0 text-[#3D3832]">
                     Target Delivery
                   </span>
-                  <span className="text-right font-semibold text-[#00F0FF] tabular-nums">
+                  <span className="text-right font-mono font-semibold text-[#1F5C46] tabular-nums">
                     {targetDeliveryText}
                   </span>
                 </div>
               </div>
 
               {/* Conversion Actions + Toast */}
-              <div className="relative mt-6 flex flex-col gap-3 border-t border-white/[0.08] pt-5">
+              <div className="relative mt-6 flex flex-col gap-3 border-t border-[#E7E1D6] pt-5">
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00F0FF] via-[#38BDF8] to-[#818CF8] px-6 py-3 text-sm font-bold text-[#04060C] shadow-[0_0_28px_rgba(0,240,255,0.32),0_0_44px_-16px_rgba(139,92,246,0.34)] transition-all duration-200 hover:brightness-110 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#11100E] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(31,28,24,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#332E28] active:scale-[0.97] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#C8B08A]" aria-hidden="true" />
                   <span>Send Brief on WhatsApp</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={handleCopyBrief}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-150 hover:border-[#00F0FF]/45 hover:bg-white/[0.08] hover:text-white cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#DDD5C7] bg-[#F7F4EE] px-6 py-3 text-sm font-semibold text-[#11100E] transition-all duration-150 hover:border-[#C8B08A] hover:bg-white active:scale-[0.97] cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
                 >
                   {showCopiedToast ? (
                     <>
                       <Check
-                        className="h-4 w-4 text-emerald-400"
+                        className="h-4 w-4 text-[#1F5C46]"
                         aria-hidden="true"
                       />
-                      <span className="text-emerald-300">Copied!</span>
+                      <span className="text-[#1F5C46]">Copied!</span>
                     </>
                   ) : (
                     <>
                       <Copy
-                        className="h-4 w-4 text-[#00F0FF]"
+                        className="h-4 w-4 text-[#8C6A36]"
                         aria-hidden="true"
                       />
                       <span>Copy Project Brief</span>
@@ -756,22 +736,19 @@ export function ProjectEstimator() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 4 }}
                       transition={{ duration: 0.18 }}
-                      className="flex items-center justify-center gap-1.5 rounded-2xl border border-emerald-400/35 bg-emerald-400/12 px-3 py-2 text-xs font-semibold text-emerald-200"
+                      className="flex items-center justify-center gap-1.5 rounded-full border border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] px-3 py-2 text-xs font-semibold text-[#1F5C46]"
                     >
-                      <Check
-                        className="h-3.5 w-3.5 text-emerald-300"
-                        aria-hidden="true"
-                      />
+                      <Check className="h-3.5 w-3.5 text-[#1F5C46]" aria-hidden="true" />
                       <span>Copied! Project brief ready to paste.</span>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                <p className="pt-1 text-center text-xs leading-relaxed text-slate-400">
+                <p className="pt-1 text-center text-xs leading-relaxed text-[#3D3832]">
                   Need a custom multi-tenant SaaS or mobile architecture?{' '}
                   <a
                     href="#contact"
-                    className="font-semibold text-[#38bdf8] underline decoration-[#38bdf8]/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                    className="font-semibold text-[#11100E] underline decoration-[#C8B08A] underline-offset-4 transition-colors hover:text-[#8C6A36]"
                   >
                     Start a direct scope inquiry below.
                   </a>

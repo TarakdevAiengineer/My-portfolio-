@@ -70,16 +70,16 @@ export default function App() {
 
   return (
     <CurrencyProvider>
-      <div className="relative min-h-screen overflow-x-hidden bg-[#05070B] text-slate-100">
-        {/* Subtle Architectural Dot-Matrix + Hairline Grid Backdrop */}
+      <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-b from-[#FBF9F5] via-[#F7F4ED] to-[#F5F1E9] text-[#11100E]">
+        {/* Luminous Studio Sunlit Bloom + Subtle Paper Grid + 0.025 Porcelain Micro-Grain */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
         >
-          <div className="bg-engineering-grid absolute inset-0 opacity-45" />
-          <div className="dark-stark-grain absolute inset-0" />
-          {/* Restrained studio horizon sheen */}
-          <div className="absolute -top-48 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.08)_0%,rgba(59,130,246,0.03)_48%,transparent_74%)] blur-3xl" />
+          <div className="bg-engineering-grid absolute inset-0 opacity-40" />
+          {/* Soft studio sunlit radial bloom behind the hero */}
+          <div className="absolute -top-48 left-1/2 h-[640px] w-[1120px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.95)_0%,rgba(255,254,250,0.72)_42%,rgba(251,249,245,0)_76%)] blur-2xl" />
+          <div className="porcelain-micro-grain absolute inset-0" />
         </div>
 
         {/* Main Single-Page Portfolio Shell */}

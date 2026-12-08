@@ -13,25 +13,24 @@ interface SpotlightCardProps {
 }
 
 const ACCENT_SURFACE_RGBA: Record<SpotlightAccent, string> = {
-  cyan: 'rgba(0, 240, 255, 0.12)',
-  blue: 'rgba(99, 102, 241, 0.14)',
-  pink: 'rgba(192, 132, 252, 0.14)',
-  emerald: 'rgba(16, 185, 129, 0.13)',
+  cyan: 'rgba(200, 176, 138, 0.14)',
+  blue: 'rgba(200, 176, 138, 0.12)',
+  pink: 'rgba(200, 176, 138, 0.15)',
+  emerald: 'rgba(61, 107, 89, 0.1)',
 };
 
 const ACCENT_BORDER_RGBA: Record<SpotlightAccent, string> = {
-  cyan: 'rgba(56, 189, 248, 0.55)',
-  blue: 'rgba(129, 140, 248, 0.58)',
-  pink: 'rgba(192, 132, 252, 0.55)',
-  emerald: 'rgba(52, 211, 153, 0.5)',
+  cyan: 'rgba(200, 176, 138, 0.72)',
+  blue: 'rgba(200, 176, 138, 0.65)',
+  pink: 'rgba(200, 176, 138, 0.72)',
+  emerald: 'rgba(61, 107, 89, 0.52)',
 };
 
 const BORDER_HOVER: Record<SpotlightAccent, string> = {
-  cyan: 'hover:border-[#38BDF8]/40 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_26px_64px_-22px_rgba(0,0,0,0.88),0_0_46px_-14px_rgba(0,240,255,0.24),0_0_64px_-24px_rgba(139,92,246,0.24)]',
-  blue: 'hover:border-[#818CF8]/42 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_26px_64px_-22px_rgba(0,0,0,0.88),0_0_46px_-14px_rgba(99,102,241,0.24),0_0_64px_-24px_rgba(0,240,255,0.2)]',
-  pink: 'hover:border-[#C084FC]/42 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_26px_64px_-22px_rgba(0,0,0,0.88),0_0_46px_-14px_rgba(168,85,247,0.24),0_0_64px_-24px_rgba(236,72,153,0.22)]',
-  emerald:
-    'hover:border-emerald-400/38 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_26px_64px_-22px_rgba(0,0,0,0.88),0_0_44px_-14px_rgba(16,185,129,0.22)]',
+  cyan: '',
+  blue: '',
+  pink: '',
+  emerald: '',
 };
 
 export function SpotlightCard({
@@ -67,26 +66,24 @@ export function SpotlightCard({
     });
   };
 
-  const baseClasses = `group relative overflow-hidden rounded-3xl liquid-glass transition-all duration-300 ${BORDER_HOVER[accent]} ${className}`;
+  const baseClasses = `group porcelain-card relative overflow-hidden rounded-3xl transition-shadow duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${BORDER_HOVER[accent]} ${className}`;
 
   const specularOverlay = finePointer ? (
     <>
-      {/* Pointer-reactive radial surface glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px rounded-3xl transition-opacity duration-300"
         style={{
           opacity,
-          background: `radial-gradient(440px circle at ${position.x}px ${position.y}px, ${ACCENT_SURFACE_RGBA[accent]}, transparent 64%)`,
+          background: `radial-gradient(420px circle at ${position.x}px ${position.y}px, ${ACCENT_SURFACE_RGBA[accent]}, transparent 64%)`,
         }}
       />
-      {/* Crisp 1px pointer-reactive dual-tone cyan/violet specular edge highlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-3xl p-px transition-opacity duration-300"
         style={{
           opacity,
-          background: `radial-gradient(300px circle at ${position.x}px ${position.y}px, ${ACCENT_BORDER_RGBA[accent]}, rgba(139, 92, 246, 0.22) 55%, transparent 74%)`,
+          background: `radial-gradient(280px circle at ${position.x}px ${position.y}px, ${ACCENT_BORDER_RGBA[accent]}, transparent 72%)`,
           WebkitMask:
             'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMaskComposite: 'xor',
@@ -99,7 +96,7 @@ export function SpotlightCard({
   const topSpecularEdge = (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/22 to-transparent"
+      className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#C5A87A]/55 to-transparent"
     />
   );
 
@@ -116,7 +113,7 @@ export function SpotlightCard({
         onMouseMove={handleMouseMove}
         onMouseEnter={() => finePointer && setOpacity(1)}
         onMouseLeave={() => finePointer && setOpacity(0)}
-        className={`${baseClasses} text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]/70`}
+        className={`${baseClasses} text-left cursor-pointer active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F1C18]/40`}
       >
         {topSpecularEdge}
         {specularOverlay}

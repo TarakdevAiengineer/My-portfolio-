@@ -1,181 +1,230 @@
-import { ArrowDownRight, ArrowUpRight, Cpu, Globe, ShieldCheck } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Globe, Layers } from 'lucide-react';
 import { motion } from 'motion/react';
-import { HERO_PROOF_ITEMS } from '../data/portfolioData';
 import { HolographicReactorCanvas } from './HolographicReactorCanvas';
 import { SpotlightCard } from './SpotlightCard';
 
-const PROOF_ICONS = {
-  'live-platform': Globe,
-  'ai-builds': Cpu,
-  'cloud-security': ShieldCheck,
-};
+const CORE_STACK_TICKER = [
+  'CLOUDFLARE WORKERS',
+  'GEMINI AI',
+  'MAPLIBRE GL',
+  'REACT',
+  'VITE',
+  'ELEVENLABS',
+  '4K HDR MOTION',
+] as const;
 
 export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+      className="relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        {/* Split-Screen Hero */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        {/* Split-Screen Editorial Hero (Tightened Above-the-Fold Rhythm) */}
+        <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-9">
           {/* Left Typographic Column */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
           >
             {/* Top Status Badge */}
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] px-3 py-1.5 backdrop-blur-md sm:gap-2.5 sm:px-3.5">
-              <span className="relative flex h-2 w-2 shrink-0 sm:h-2.5 sm:w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399] sm:h-2.5 sm:w-2.5" />
-              </span>
-              <span className="font-mono text-[10px] font-medium tracking-[0.11em] text-emerald-300 whitespace-nowrap sm:text-[11px] sm:tracking-[0.12em]">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#1F5C46]/30 bg-[#FFFEFB]/[0.94] px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_4px_14px_rgba(17,16,14,0.05)] sm:gap-2.5 sm:px-4">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#1F5C46]" />
+              <span className="font-mono text-xs font-semibold tracking-[0.1em] text-[#1F5C46] whitespace-nowrap">
                 AVAILABLE FOR SELECT PROJECTS
               </span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="mt-6 text-5xl font-extrabold tracking-[-0.04em] leading-[0.95] sm:text-7xl md:text-8xl">
-              <span className="text-white">TAARAK</span>
-              <span className="text-[#38bdf8]">.DEV</span>
+            <h1 className="mt-4 font-display text-5xl font-semibold tracking-[-0.02em] leading-[1.1] sm:text-7xl md:text-[5rem]">
+              <span className="text-[#11100E]">TARAK</span>
+              <span className="italic text-[#8C6A36]">.DEV</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-4 text-xl font-semibold tracking-[-0.02em] text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#f8fafc] sm:text-2xl lg:text-[1.75rem]">
+            <p className="mt-3 text-lg font-semibold tracking-[-0.015em] text-[#3D3832] sm:text-xl lg:text-[1.45rem] leading-snug">
               Full-Stack Web, Mobile App (iOS/Android) &amp; Systems Engineer
             </p>
 
             {/* Subheadline */}
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-[17px]">
+            <p className="mt-3.5 max-w-xl text-sm font-medium leading-[1.6] text-[#3D3832] sm:text-base">
               Engineering high-speed custom web platforms, iOS &amp; Android
               apps, real-time 3D product showcases, secure UPI payment
               infrastructure, and 24/7 voice automation systems on React,
               Cloudflare Edge, and Firebase.
             </p>
 
-            {/* Primary Action Buttons */}
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            {/* Side-by-Side 2-Column Pill CTA Row with Champagne Sheen on Tap/Hover */}
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:items-center sm:gap-3.5">
               <a
                 href="#ai-labs"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#38bdf8] px-6 py-3 text-sm font-semibold text-[#05070B] transition-all duration-200 hover:bg-[#7dd3fc] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05070B]"
+                className="cta-champagne-sheen inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full bg-[#11100E] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_28px_-8px_rgba(17,16,14,0.34)] transition-colors duration-200 hover:bg-[#26231F] active:scale-[0.98] whitespace-nowrap sm:min-h-[48px] sm:gap-2 sm:px-7 sm:py-3 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F5]"
               >
                 <span>Explore Live Builds</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 shrink-0 text-[#E5CFA8] sm:h-4 sm:w-4"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#0A0E17]/80 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-lg transition-all duration-200 hover:border-[#38bdf8]/45 hover:bg-white/[0.06] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]/70"
+                className="cta-champagne-sheen inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-white to-[#FDFBF7] px-4 py-2.5 text-[13px] font-semibold text-[#11100E] shadow-[inset_0_1px_0_rgba(255,255,255,0.98),inset_0_0_0_1px_rgba(216,204,186,0.95),0_8px_22px_-8px_rgba(17,16,14,0.08)] transition-shadow duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_0_0_1px_rgba(140,106,54,0.72),0_12px_28px_-8px_rgba(17,16,14,0.12)] active:scale-[0.98] whitespace-nowrap sm:min-h-[48px] sm:gap-2 sm:px-7 sm:py-3 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]/70"
               >
                 <span>Start a Project</span>
-                <ArrowDownRight className="h-4 w-4 text-[#38bdf8]" strokeWidth={1.75} aria-hidden="true" />
+                <ArrowDownRight
+                  className="h-3.5 w-3.5 shrink-0 text-[#8C6A36] sm:h-4 sm:w-4"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </motion.div>
 
-          {/* Right Lazy-Loaded 3D Holographic Orbital Reactor Column */}
+          {/* Right High-Contrast Apple/Stripe-Level 3D Studio Showcase Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
+            transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
           >
-            <div className="liquid-glass relative overflow-hidden rounded-3xl p-2">
+            <div className="porcelain-media-frame relative overflow-hidden">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/45 to-transparent"
+                className="pointer-events-none absolute inset-x-10 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#C5A87A]/75 to-transparent"
               />
               <HolographicReactorCanvas />
             </div>
           </motion.div>
         </div>
 
-        {/* Engineering Proof Strip (3 Liquid Glass Cards below the split) */}
+        {/* Upgraded 2-Column Luxury Bento Proof Grid + Slim Infinite Stack Marquee */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16"
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 space-y-3.5 lg:mt-10"
         >
-          {HERO_PROOF_ITEMS.map((item) => {
-            const Icon = PROOF_ICONS[item.id as keyof typeof PROOF_ICONS];
-            const isLivePlatform = item.id === 'live-platform';
-            const iconColor =
-              item.accent === 'cyan'
-                ? 'text-[#00F0FF]'
-                : item.accent === 'blue'
-                  ? 'text-[#3B82F6]'
-                  : 'text-[#EC4899]';
-
-            const cardContent = (
+          {/* Row 1: Balanced 2-Column Luxury Bento Proof Cards */}
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            {/* Card 1: Live Deployed Systems */}
+            <a
+              href="#ai-labs"
+              aria-label="Explore Live Deployed Systems — 4+ Live Apps on Edge"
+              className="group block rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C46]"
+            >
               <SpotlightCard
-                accent={isLivePlatform ? 'emerald' : item.accent}
-                className={`h-full p-5 sm:p-6 ${
-                  isLivePlatform
-                    ? 'border-emerald-400/30 transition-transform duration-200 group-hover:-translate-y-0.5 hover:border-emerald-400/55'
-                    : ''
-                }`}
+                accent="emerald"
+                className="h-full p-5 sm:p-5"
               >
                 <div className="flex items-start gap-4">
-                  <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
-                      isLivePlatform
-                        ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300'
-                        : 'border-white/10 bg-white/[0.04]'
-                    }`}
-                  >
-                    <Icon
-                      className={`h-5 w-5 ${isLivePlatform ? 'text-emerald-300' : iconColor}`}
-                      aria-hidden="true"
-                    />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] text-[#1F5C46] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                    <Globe className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    {isLivePlatform && (
-                      <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/12 px-2.5 py-0.5 text-[9.5px] font-semibold tracking-wider text-emerald-300 uppercase">
-                        <span className="relative flex h-2 w-2 shrink-0">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
-                        </span>
-                        <span>LIVE DEPLOYED</span>
-                      </div>
-                    )}
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="text-base font-semibold text-white">
-                        {item.title}
-                      </h2>
-                      {isLivePlatform && (
-                        <ArrowDownRight
-                          className="h-4 w-4 shrink-0 text-emerald-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      )}
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] px-2.5 py-0.5 font-mono text-xs font-medium tracking-[0.04em] text-[#1F5C46] whitespace-nowrap">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F5C46]" />
+                        <span>4+ Live Apps &middot; Edge</span>
+                      </div>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-[#8C6A36] transition-colors duration-200 group-hover:text-[#11100E]"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
                     </div>
-                    <p className="mt-1 text-sm leading-snug text-slate-400">
-                      {item.subtitle}
+                    <h2 className="mt-2.5 font-display text-xl font-semibold text-[#11100E] sm:text-[1.35rem]">
+                      Live Deployed Systems
+                    </h2>
+                    <p className="mt-1 text-sm font-medium leading-[1.6] text-[#3D3832]">
+                      Locality Live Index, Voice Studio, CRUNCHX 3D &amp; Dark Stark running globally on edge networks.
                     </p>
                   </div>
                 </div>
               </SpotlightCard>
-            );
+            </a>
 
-            if (isLivePlatform) {
-              return (
-                <a
-                  key={item.id}
-                  href="#dark-stark-platform"
-                  aria-label="Jump to Dark Stark Platform — Live Deployed Full-Stack System"
-                  className="group block rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80"
+            {/* Card 2: Full-Stack AI & Maps */}
+            <a
+              href="#tarak3d-studio"
+              aria-label="Explore Full-Stack AI and Maps — Zero-Key Proxies and Realtime WebGL"
+              className="group block rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
+            >
+              <SpotlightCard
+                accent="cyan"
+                className="h-full p-5 sm:p-5"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C5A87A]/45 bg-[#FAF7F0] text-[#8C6A36] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+                    <Layers className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD2C2] bg-[#FAF7F0] px-2.5 py-0.5 font-mono text-xs font-medium tracking-[0.04em] text-[#3D3832]">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F5C46]" />
+                        <span>Zero-Key Proxies &middot; Realtime WebGL</span>
+                      </div>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-[#8C6A36] transition-colors duration-200 group-hover:text-[#11100E]"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h2 className="mt-2.5 font-display text-xl font-semibold text-[#11100E] sm:text-[1.35rem]">
+                      Full-Stack AI &amp; Maps
+                    </h2>
+                    <p className="mt-1 text-sm font-medium leading-[1.6] text-[#3D3832]">
+                      Serverless API shielding, MapLibre satellite GPS tracking, neural voice synthesis &amp; 60fps 3D PBR stages.
+                    </p>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </a>
+          </div>
+
+          {/* Card 3: Full-Width Slim Luxury Core Stack Infinite Marquee Ticker */}
+          <div
+            aria-label="Core engineering stack"
+            className="hero-marquee-shell porcelain-card relative overflow-hidden rounded-full py-2.5"
+          >
+            {/* Soft Porcelain Edge Fade Masks */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#FFFFFF] via-[#FFFFFF]/85 to-transparent sm:w-16"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#FDFBF7] via-[#FDFBF7]/85 to-transparent sm:w-16"
+            />
+
+            <div className="hero-marquee-track items-center">
+              {[0, 1].map((loopIndex) => (
+                <div
+                  key={loopIndex}
+                  aria-hidden={loopIndex === 1}
+                  className="flex shrink-0 items-center"
                 >
-                  {cardContent}
-                </a>
-              );
-            }
-
-            return <div key={item.id}>{cardContent}</div>;
-          })}
+                  {CORE_STACK_TICKER.map((item) => (
+                    <span
+                      key={`${loopIndex}-${item}`}
+                      className="inline-flex items-center font-mono text-xs font-medium tracking-[0.12em] text-[#3D3832] uppercase"
+                    >
+                      <span className="px-4 sm:px-5">{item}</span>
+                      <span
+                        aria-hidden="true"
+                        className="text-[#8C6A36]"
+                      >
+                        &middot;
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

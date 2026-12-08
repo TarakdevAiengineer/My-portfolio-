@@ -28,40 +28,32 @@ const MODAL_ACCENT: Record<
   }
 > = {
   pink: {
-    badge: 'border-pink-400/35 bg-pink-500/15 text-pink-200',
-    labelBorder: 'border-pink-400/30 bg-pink-500/[0.08] text-pink-100',
-    activeStep:
-      'border-pink-400/60 bg-pink-500/[0.12] shadow-[0_0_22px_rgba(236,72,153,0.16)]',
-    stepNumber: 'text-pink-300',
-    ctaButton:
-      'bg-gradient-to-r from-[#EC4899] to-[#D946EF] text-white shadow-[0_0_24px_rgba(236,72,153,0.35)] hover:brightness-110',
+    badge: 'border-[#C8B08A]/50 bg-[#FAF8F3] text-[#8C6A36]',
+    labelBorder: 'border-[#E7E1D6] bg-[#FAF8F3] text-[#3D3832]',
+    activeStep: 'border-[#1F1C18] bg-[#FFFDF9] shadow-[0_8px_20px_rgba(31,28,24,0.08)]',
+    stepNumber: 'text-[#8C6A36]',
+    ctaButton: 'bg-[#11100E] text-white hover:bg-[#332E28]',
   },
   cyan: {
-    badge: 'border-[#00F0FF]/35 bg-[#00F0FF]/12 text-[#00F0FF]',
-    labelBorder: 'border-[#00F0FF]/30 bg-[#00F0FF]/[0.08] text-cyan-100',
-    activeStep:
-      'border-[#00F0FF]/60 bg-[#00F0FF]/[0.11] shadow-[0_0_22px_rgba(0,240,255,0.16)]',
-    stepNumber: 'text-[#00F0FF]',
-    ctaButton:
-      'bg-[#00F0FF] text-[#05070D] shadow-[0_0_24px_rgba(0,240,255,0.35)] hover:bg-[#5CF6FF]',
+    badge: 'border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] text-[#1F5C46]',
+    labelBorder: 'border-[#E7E1D6] bg-[#FAF8F3] text-[#3D3832]',
+    activeStep: 'border-[#1F1C18] bg-[#FFFDF9] shadow-[0_8px_20px_rgba(31,28,24,0.08)]',
+    stepNumber: 'text-[#1F5C46]',
+    ctaButton: 'bg-[#11100E] text-white hover:bg-[#332E28]',
   },
   holo: {
-    badge: 'border-sky-400/35 bg-sky-500/15 text-sky-200',
-    labelBorder: 'border-sky-400/30 bg-sky-500/[0.08] text-sky-100',
-    activeStep:
-      'border-sky-400/60 bg-sky-500/[0.12] shadow-[0_0_22px_rgba(59,130,246,0.18)]',
-    stepNumber: 'text-sky-300',
-    ctaButton:
-      'bg-gradient-to-r from-[#00F0FF] to-[#3B82F6] text-[#05070D] shadow-[0_0_24px_rgba(59,130,246,0.35)] hover:brightness-110',
+    badge: 'border-[#C8B08A]/50 bg-[#FAF8F3] text-[#8C6A36]',
+    labelBorder: 'border-[#E7E1D6] bg-[#FAF8F3] text-[#3D3832]',
+    activeStep: 'border-[#1F1C18] bg-[#FFFDF9] shadow-[0_8px_20px_rgba(31,28,24,0.08)]',
+    stepNumber: 'text-[#8C6A36]',
+    ctaButton: 'bg-[#11100E] text-white hover:bg-[#332E28]',
   },
   emerald: {
-    badge: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
-    labelBorder: 'border-emerald-400/30 bg-emerald-500/[0.08] text-emerald-100',
-    activeStep:
-      'border-emerald-400/60 bg-emerald-500/[0.12] shadow-[0_0_22px_rgba(16,185,129,0.18)]',
-    stepNumber: 'text-emerald-300',
-    ctaButton:
-      'bg-gradient-to-r from-emerald-400 to-[#3B82F6] text-[#05070D] shadow-[0_0_24px_rgba(16,185,129,0.35)] hover:brightness-110',
+    badge: 'border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] text-[#1F5C46]',
+    labelBorder: 'border-[#E7E1D6] bg-[#FAF8F3] text-[#3D3832]',
+    activeStep: 'border-[#1F1C18] bg-[#FFFDF9] shadow-[0_8px_20px_rgba(31,28,24,0.08)]',
+    stepNumber: 'text-[#1F5C46]',
+    ctaButton: 'bg-[#11100E] text-white hover:bg-[#332E28]',
   },
 };
 
@@ -132,27 +124,27 @@ export function ProjectModal({
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="absolute inset-0 bg-[#03050A]/88 backdrop-blur-md"
+        className="absolute inset-0 bg-[#11100E]/45 backdrop-blur-sm"
       />
 
       {/* Modal Container */}
-      <div className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#090E1B]/95 shadow-[0_28px_90px_rgba(0,0,0,0.88)] backdrop-blur-2xl">
+      <div className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#E7E1D6] bg-[#FFFDF9] shadow-[0_28px_80px_rgba(31,28,24,0.22)]">
         {/* Compact Modal Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-4 sm:px-7">
+        <div className="flex items-center justify-between gap-4 border-b border-[#E7E1D6] bg-white px-5 py-4 sm:px-7">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="text-xs font-semibold text-slate-400 tabular-nums">
+            <span className="font-mono text-xs font-semibold text-[#3D3832] tabular-nums">
               {project.orderNumber}
             </span>
             <h3
               id="modal-project-title"
-              className="truncate text-lg font-bold tracking-tight text-white sm:text-xl"
+              className="truncate font-display text-lg font-semibold tracking-tight text-[#11100E] sm:text-xl"
             >
               {project.name}
             </h3>
             <span
-              className={`hidden sm:inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider whitespace-nowrap ${
+              className={`hidden sm:inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider whitespace-nowrap ${
                 project.status === 'LIVE DEPLOYED'
-                  ? 'border-emerald-400/35 bg-emerald-400/12 text-emerald-300'
+                  ? 'border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] text-[#1F5C46]'
                   : theme.badge
               }`}
             >
@@ -164,7 +156,7 @@ export function ProjectModal({
             type="button"
             onClick={onClose}
             aria-label="Close demo modal"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-slate-200 transition-colors hover:border-[#00F0FF]/50 hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DDD5C7] bg-[#F7F4EE] text-[#11100E] transition-colors hover:border-[#C8B08A] hover:bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -173,7 +165,7 @@ export function ProjectModal({
         {/* Scrollable Modal Body */}
         <div className="overflow-y-auto px-5 py-6 sm:px-7 lg:py-7">
           <div className="grid grid-cols-1 gap-7 lg:grid-cols-[310px_1fr] lg:items-start">
-            {/* Left Column: 9:16 Obsidian Phone Video Player + Exact Project Name Badge Directly Below */}
+            {/* Left Column: 9:16 Phone Video Player + Exact Project Name Badge Directly Below */}
             <div className="flex flex-col items-center">
               <ObsidianPhoneFrame
                 projectName={project.name}
@@ -191,7 +183,6 @@ export function ProjectModal({
                 size="modal"
               />
 
-              {/* Exact Project Name Badge Directly Below Media */}
               <div
                 className={`mt-4 w-full max-w-[310px] rounded-2xl border px-4 py-3 text-center ${theme.labelBorder}`}
               >
@@ -204,15 +195,14 @@ export function ProjectModal({
             {/* Right Column: Interactive Step 1-5 Chapter Pills + Specs & Client Inquiry CTA */}
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold tracking-[0.15em] text-slate-300 uppercase">
+                <span className="font-mono text-xs font-semibold tracking-[0.15em] text-[#8C6A36] uppercase">
                   Interactive Video Chapters
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[#3D3832]">
                   Tap any step to jump to timestamp
                 </span>
               </div>
 
-              {/* Clickable Step 1-5 Chapter Pills */}
               <div className="mt-3.5 space-y-2.5">
                 {project.chapters.map((chapter, idx) => {
                   const isActive = idx === activeChapterIdx;
@@ -222,16 +212,16 @@ export function ProjectModal({
                       type="button"
                       onClick={() => handleSelectChapter(idx)}
                       aria-pressed={isActive}
-                      className={`group/step flex w-full items-start gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
+                      className={`group/step flex w-full items-start gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E] ${
                         isActive
                           ? theme.activeStep
-                          : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
+                          : 'border-[#E7E1D6] bg-white hover:border-[#C8B08A]'
                       }`}
                     >
                       <div className="mt-0.5 flex shrink-0 flex-col items-center gap-1">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#05070D]/80 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${
-                            isActive ? theme.stepNumber : 'text-slate-300'
+                          className={`inline-flex items-center gap-1 rounded-full border border-[#E7E1D6] bg-[#FAF8F3] px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
+                            isActive ? theme.stepNumber : 'text-[#3D3832]'
                           }`}
                         >
                           <Play
@@ -245,17 +235,17 @@ export function ProjectModal({
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span
-                            className={`text-[11px] font-semibold uppercase tracking-wider ${
-                              isActive ? theme.stepNumber : 'text-slate-400'
+                            className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${
+                              isActive ? theme.stepNumber : 'text-[#3D3832]'
                             }`}
                           >
                             Step {chapter.step}
                           </span>
-                          <span className="text-sm font-bold text-white sm:text-[15px]">
+                          <span className="text-sm font-semibold text-[#11100E] sm:text-[15px]">
                             {chapter.title}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                        <p className="mt-1 text-xs leading-relaxed text-[#3D3832] sm:text-[13px]">
                           {chapter.description}
                         </p>
                       </div>
@@ -265,18 +255,18 @@ export function ProjectModal({
               </div>
 
               {/* System Architecture Highlights */}
-              <div className="mt-6 border-t border-white/[0.08] pt-5">
-                <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-slate-300 uppercase">
-                  <Layers className="h-3.5 w-3.5 text-[#00F0FF]" aria-hidden="true" />
+              <div className="mt-6 border-t border-[#E7E1D6] pt-5">
+                <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#8C6A36] uppercase">
+                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Production Architecture</span>
                 </div>
                 <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {project.architecturePipeline.map((stage, i) => (
                     <li
                       key={stage}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3.5 py-2.5 text-xs leading-relaxed text-slate-300"
+                      className="flex items-start gap-2.5 rounded-xl border border-[#E7E1D6] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#3D3832]"
                     >
-                      <span className="text-[11px] font-semibold text-[#00F0FF] tabular-nums">
+                      <span className="font-mono text-[11px] font-semibold text-[#8C6A36] tabular-nums">
                         0{i + 1}
                       </span>
                       <span>{stage}</span>
@@ -290,19 +280,19 @@ export function ProjectModal({
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-lg border border-white/[0.09] bg-white/[0.03] px-2.5 py-1 text-[11px] text-slate-200"
+                    className="rounded-full border border-[#E7E1D6] bg-[#FAF8F3] px-3 py-1 font-mono text-[11px] text-[#3D3832]"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              {/* Clean Live Demo / Client Inquiry CTAs (Zero GitHub/GitLab buttons) */}
-              <div className="mt-6 flex flex-col gap-3 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center">
+              {/* CTAs */}
+              <div className="mt-6 flex flex-col gap-3 border-t border-[#E7E1D6] pt-5 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={handleInquiryJump}
-                  className={`inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${theme.ctaButton}`}
+                  className={`inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer active:scale-[0.97] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E] ${theme.ctaButton}`}
                 >
                   <MessageSquare className="h-4 w-4" aria-hidden="true" />
                   <span>Build a Similar Product</span>
@@ -313,10 +303,10 @@ export function ProjectModal({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#00F0FF]/55 hover:bg-white/[0.08] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full border border-[#DDD5C7] bg-[#F7F4EE] px-5 py-2.5 text-xs font-semibold text-[#11100E] transition-all hover:border-[#C8B08A] hover:bg-white active:scale-[0.97] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
                   >
                     <span>Open Live Platform</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#00F0FF]" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-[#8C6A36]" aria-hidden="true" />
                   </a>
                 )}
               </div>

@@ -10,17 +10,17 @@ interface ObsidianServiceCardProps {
 }
 
 const SURFACE_GLOW: Record<ObsidianCardAccent, string> = {
-  cyan: 'rgba(56, 189, 248, 0.085)',
-  blue: 'rgba(56, 189, 248, 0.075)',
-  pink: 'rgba(248, 250, 252, 0.055)',
-  emerald: 'rgba(52, 211, 153, 0.075)',
+  cyan: 'rgba(200, 176, 138, 0.13)',
+  blue: 'rgba(200, 176, 138, 0.11)',
+  pink: 'rgba(200, 176, 138, 0.13)',
+  emerald: 'rgba(61, 107, 89, 0.09)',
 };
 
 const BORDER_GLOW_SECONDARY: Record<ObsidianCardAccent, string> = {
-  cyan: 'rgba(248, 250, 252, 0.22)',
-  blue: 'rgba(56, 189, 248, 0.28)',
-  pink: 'rgba(56, 189, 248, 0.26)',
-  emerald: 'rgba(52, 211, 153, 0.28)',
+  cyan: 'rgba(200, 176, 138, 0.55)',
+  blue: 'rgba(200, 176, 138, 0.45)',
+  pink: 'rgba(200, 176, 138, 0.52)',
+  emerald: 'rgba(61, 107, 89, 0.48)',
 };
 
 export function ObsidianServiceCard({
@@ -51,35 +51,35 @@ export function ObsidianServiceCard({
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setActive(false)}
       onPointerCancel={() => setActive(false)}
-      className={`group/obsidian relative overflow-hidden rounded-2xl border bg-[#0A0E17]/90 backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 focus-within:border-[#38bdf8]/40 ${
+      className={`group/obsidian porcelain-card relative overflow-hidden rounded-3xl transition-shadow duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         featured
-          ? 'border-[#38bdf8]/30 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_24px_60px_-24px_rgba(0,0,0,0.94),0_0_32px_-18px_rgba(56,189,248,0.22)] hover:border-[#38bdf8]/45'
-          : 'border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_20px_54px_-26px_rgba(0,0,0,0.9)] hover:border-white/[0.16]'
+          ? 'ring-1 ring-[#C5A87A]/35'
+          : ''
       } ${className}`}
     >
-      {/* Razor-Thin Top-Edge Specular Rim Highlight */}
+      {/* Subtle Champagne Top Hairline Highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.18] to-transparent"
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#C5A87A]/65 to-transparent"
       />
 
-      {/* Desktop-Only Pointer Radial Surface Spotlight */}
+      {/* Desktop-Only Warm Pearl Pointer Surface Sheen */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
+        className="pointer-events-none absolute -inset-px rounded-3xl transition-opacity duration-300"
         style={{
           opacity: active ? 1 : 0,
-          background: `radial-gradient(380px circle at ${coords.x}px ${coords.y}px, ${SURFACE_GLOW[accent]}, transparent 64%)`,
+          background: `radial-gradient(360px circle at ${coords.x}px ${coords.y}px, ${SURFACE_GLOW[accent]}, transparent 64%)`,
         }}
       />
 
-      {/* Crisp 1px Masked Spotlight Border */}
+      {/* Crisp 1px Masked Champagne Hover Border */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl p-px transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 rounded-3xl p-px transition-opacity duration-300"
         style={{
           opacity: active ? 1 : 0,
-          background: `radial-gradient(260px circle at ${coords.x}px ${coords.y}px, rgba(56, 189, 248, 0.55), ${BORDER_GLOW_SECONDARY[accent]} 52%, transparent 74%)`,
+          background: `radial-gradient(240px circle at ${coords.x}px ${coords.y}px, rgba(200, 176, 138, 0.78), ${BORDER_GLOW_SECONDARY[accent]} 52%, transparent 74%)`,
           WebkitMask:
             'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
           WebkitMaskComposite: 'xor',

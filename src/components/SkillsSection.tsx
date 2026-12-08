@@ -11,9 +11,9 @@ const CATEGORY_ICONS = {
 };
 
 const ICON_COLORS = {
-  cyan: 'text-[#00F0FF] bg-[#00F0FF]/10 border-[#00F0FF]/25',
-  blue: 'text-[#3B82F6] bg-[#3B82F6]/10 border-[#3B82F6]/25',
-  pink: 'text-[#EC4899] bg-[#EC4899]/10 border-[#EC4899]/25',
+  cyan: 'text-[#1F5C46] bg-[#1F5C46]/[0.08] border-[#1F5C46]/20',
+  blue: 'text-[#8C6A36] bg-[#FAF8F3] border-[#E7E1D6]',
+  pink: 'text-[#11100E] bg-[#FAF8F3] border-[#E7E1D6]',
 };
 
 const BENTO_SPANS = [
@@ -25,19 +25,22 @@ const BENTO_SPANS = [
 
 export function SkillsSection() {
   return (
-    <section id="tech-stack" className="relative scroll-mt-24 py-16 sm:py-20 lg:py-24">
+    <section
+      id="tech-stack"
+      className="relative scroll-mt-24 border-t border-[#E7E1D6] py-16 sm:py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="mb-8 sm:mb-10">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#00F0FF] uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.18em] text-[#8C6A36] uppercase">
               Core Engineering Matrix
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#11100E] sm:text-4xl">
               Technical Stack &amp; Capabilities
             </h2>
           </div>
@@ -51,7 +54,7 @@ export function SkillsSection() {
                 <SpotlightCard
                   key={category.id}
                   accent={category.accent}
-                  className={`p-6 sm:p-7 ${spanClass}`}
+                  className={`p-6 transition-all duration-300 hover:-translate-y-0.5 sm:p-7 ${spanClass}`}
                 >
                   <div className="flex items-center gap-3.5">
                     <div
@@ -59,7 +62,7 @@ export function SkillsSection() {
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-[#11100E] sm:text-xl">
                       {category.title}
                     </h3>
                   </div>
@@ -68,7 +71,7 @@ export function SkillsSection() {
                     {category.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-slate-200 transition-colors duration-150 hover:border-[#00F0FF]/35 hover:text-white"
+                        className="rounded-full border border-[#E7E1D6] bg-[#FAF8F3] px-3 py-1.5 font-mono text-xs text-[#3D3832] transition-colors duration-150 hover:border-[#C8B08A] hover:text-[#11100E]"
                       >
                         {skill}
                       </span>

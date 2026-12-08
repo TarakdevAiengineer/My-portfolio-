@@ -174,7 +174,6 @@ async function fetchWithTimeout(url: string, timeoutMs = 6500): Promise<Response
 }
 
 async function fetchLiveYouTubeFeed(): Promise<YouTubeVideoItem[] | null> {
-  // 1. Primary: rss2json public JSON bridge
   try {
     const rss2JsonUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(YOUTUBE_RSS_URL)}`;
     const res = await fetchWithTimeout(rss2JsonUrl);
@@ -209,10 +208,9 @@ async function fetchLiveYouTubeFeed(): Promise<YouTubeVideoItem[] | null> {
       }
     }
   } catch {
-    // Fall through to Fallback 1
+    // Fall through
   }
 
-  // 2. Fallback 1: allorigins raw XML proxy
   try {
     const allOriginsUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(YOUTUBE_RSS_URL)}`;
     const res = await fetchWithTimeout(allOriginsUrl);
@@ -224,10 +222,9 @@ async function fetchLiveYouTubeFeed(): Promise<YouTubeVideoItem[] | null> {
       }
     }
   } catch {
-    // Fall through to Cloudflare Pages function fallback
+    // Fall through
   }
 
-  // 3. Fallback 1b: Cloudflare Pages edge function (/api/shorts) when deployed
   try {
     const res = await fetchWithTimeout(`/api/shorts?limit=${MAX_FEED_ITEMS}`, 4500);
     if (res.ok) {
@@ -260,7 +257,7 @@ async function fetchLiveYouTubeFeed(): Promise<YouTubeVideoItem[] | null> {
       }
     }
   } catch {
-    // Fall through to curated channel fallback
+    // Fall through
   }
 
   return null;
@@ -285,9 +282,9 @@ function VideoPoster({ video }: { video: YouTubeVideoItem }) {
 
   if (exhausted) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] via-[#0B1124] to-[#1E102B] p-4 text-center">
-        <YouTubeIcon className="h-8 w-8 text-rose-400/80" />
-        <span className="mt-2 text-xs font-semibold text-slate-300">
+      <div className="flex h-full w-full flex-col items-center justify-center bg-[#11100E] p-4 text-center">
+        <YouTubeIcon className="h-8 w-8 text-[#C8B08A]" />
+        <span className="mt-2 font-mono text-xs font-semibold text-[#FFFDF9]">
           TARAK YT
         </span>
       </div>
@@ -303,7 +300,6 @@ function VideoPoster({ video }: { video: YouTubeVideoItem }) {
       referrerPolicy="no-referrer"
       onError={handleFallback}
       onLoad={(e) => {
-        // YouTube returns a 120x90 grey placeholder when oar2.jpg is unavailable
         if (
           e.currentTarget.naturalWidth <= 120 &&
           src !== video.fallbackThumb
@@ -311,7 +307,7 @@ function VideoPoster({ video }: { video: YouTubeVideoItem }) {
           setSrc(video.fallbackThumb);
         }
       }}
-      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
     />
   );
 }
@@ -340,7 +336,6 @@ export function CreativeChannelsSection() {
     };
   }, []);
 
-  // Lock page scroll & handle Escape key while YouTube modal is open
   useEffect(() => {
     if (!activeVideo) return;
     const prevOverflow = document.body.style.overflow;
@@ -368,30 +363,32 @@ export function CreativeChannelsSection() {
       type="button"
       onClick={() => setActiveVideo(video)}
       aria-label={`Play ${video.title}`}
-      className={`group relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/12 bg-[#070B16] text-left shadow-[0_18px_40px_-20px_rgba(0,0,0,0.85)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:shadow-[0_0_24px_rgba(34,211,238,0.18)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${extraClass}`}
+      className={`group porcelain-media-frame relative aspect-[9/16] overflow-hidden text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161412] ${extraClass}`}
     >
-      {/* True Edge-to-Edge Full-Bleed 9:16 Cover Artwork */}
-      <div className="absolute inset-0">
-        <VideoPoster video={video} />
-      </div>
+      <div className="porcelain-glare-sweep" aria-hidden="true" />
+      <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-[#11100E]">
+        <div className="absolute inset-0">
+          <VideoPoster video={video} />
+        </div>
 
-      {/* Top-Left Floating Frosted Date Pill */}
-      <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center rounded-full border border-white/10 bg-black/45 px-2.5 py-1 text-[11px] font-medium text-slate-100 backdrop-blur-md tabular-nums">
-        {formatUploadDate(video.published)}
-      </span>
+        {/* Top-Left Floating Date Pill */}
+        <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center rounded-full border border-white/25 bg-[#11100E]/78 px-2.5 py-1 font-mono text-[10px] font-medium text-white backdrop-blur-md tabular-nums">
+          {formatUploadDate(video.published)}
+        </span>
 
-      {/* Deep Bottom Gradient Scrim + Title + Subtle Bottom-Right Glass Play Pill */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-3.5 pt-16 pb-3.5 sm:px-4 sm:pb-4">
-        <div className="flex items-end justify-between gap-2.5">
-          <p className="line-clamp-2 flex-1 text-sm font-semibold leading-snug text-white drop-shadow-sm">
-            {video.title}
-          </p>
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:border-cyan-400/50 group-hover:bg-cyan-400/20 group-hover:text-cyan-200"
-          >
-            <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
-          </span>
+        {/* Deep Bottom Gradient Scrim + Title + Play Pill */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#12100E]/95 via-[#12100E]/45 to-transparent px-3.5 pt-16 pb-3.5 sm:px-4 sm:pb-4">
+          <div className="flex items-end justify-between gap-2.5">
+            <p className="line-clamp-2 flex-1 text-sm font-semibold leading-snug text-white drop-shadow-sm">
+              {video.title}
+            </p>
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/95 text-[#11100E] shadow-sm transition-transform duration-200 group-hover:scale-105"
+            >
+              <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+            </span>
+          </div>
         </div>
       </div>
     </button>
@@ -400,32 +397,27 @@ export function CreativeChannelsSection() {
   return (
     <section
       id="channels"
-      className="relative scroll-mt-24 py-16 sm:py-20 lg:py-24"
+      className="relative scroll-mt-24 border-t border-[#E7E1D6] py-16 sm:py-20 lg:py-24"
     >
-      {/* Subtle controlled magenta + cyan ambient bloom */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-10 -z-10 mx-auto h-[420px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(236,72,153,0.075)_0%,rgba(0,240,255,0.06)_52%,transparent_75%)] blur-3xl"
-      />
-
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Section Header */}
           <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-10 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/30 bg-[#00F0FF]/[0.08] px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#00F0FF] uppercase sm:text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E7E1D6] bg-white px-3.5 py-1 font-mono text-xs font-semibold tracking-[0.12em] text-[#8C6A36] uppercase">
                 MOTION &amp; BUILD-IN-PUBLIC
               </span>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-white leading-[1.12] sm:text-4xl lg:text-5xl">
-                Creative Studio &amp; Live Channels
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] leading-[1.1] text-[#11100E] sm:text-4xl lg:text-5xl">
+                Creative Studio &amp;{' '}
+                <em className="italic text-[#8C6A36]">Live Channels</em>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-slate-400 sm:text-[15px]">
+            <p className="max-w-md text-sm font-medium leading-[1.6] text-[#3D3832] sm:text-[15px]">
               Behind-the-scenes full-stack builds, 3D UI experiments, and
               high-energy 4K 60fps motion production.
             </p>
@@ -436,50 +428,44 @@ export function CreativeChannelsSection() {
             {/* LEFT CARD — INSTAGRAM (@tarakdevp) */}
             <SpotlightCard
               accent="pink"
-              className="flex flex-col p-5 transition-all duration-200 hover:border-fuchsia-400/50 hover:shadow-[0_0_38px_rgba(217,70,239,0.16)] sm:p-7"
+              className="flex flex-col p-5 transition-all duration-300 hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex h-full flex-col">
-                {/* Clean Top Row: Badge + Platform Label (Zero Awkward Cutoff) */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold tracking-[0.1em] text-fuchsia-300/90 uppercase">
-                    Instagram · Dev &amp; 3D Build Lab
+                  <span className="font-mono text-[10.5px] font-semibold tracking-[0.1em] text-[#8C6A36] uppercase">
+                    Instagram &middot; Dev &amp; 3D Build Lab
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/12 px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-fuchsia-200 uppercase whitespace-nowrap">
-                    <BadgeCheck
-                      className="h-3.5 w-3.5 shrink-0 text-fuchsia-300"
-                      aria-hidden="true"
-                    />
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#1F5C46] uppercase whitespace-nowrap">
+                    <BadgeCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>ACTIVE CREATOR</span>
                   </span>
                 </div>
 
-                {/* Unobstructed Channel Identity Row */}
                 <div className="mt-4 flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-fuchsia-400/35 bg-gradient-to-br from-fuchsia-500/20 via-pink-500/15 to-violet-500/20 text-fuchsia-300 shadow-[0_0_24px_rgba(217,70,239,0.22)]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E7E1D6] bg-[#FAF8F3] text-[#11100E]">
                     <InstagramIcon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-[#11100E] sm:text-xl">
                       {SOCIAL_LINKS.instagram.handle}
                     </h3>
-                    <p className="text-xs font-medium text-slate-400">
-                      TAARAK.DEV · Engineering &amp; Visual Lab
+                    <p className="text-xs font-medium text-[#3D3832]">
+                      TARAK.DEV &middot; Engineering &amp; Visual Lab
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                <p className="mt-4 text-sm leading-relaxed text-[#3D3832] sm:text-[15px]">
                   3D UI builds, Three.js interactive prototypes, full-stack dev
                   logs &amp; AI systems engineering breakdowns.
                 </p>
 
-                {/* 3 Compact Feature Pills */}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   {['3D UI Builds', 'Full-Stack Dev Logs', 'Direct DMs Open'].map(
                     (pill) => (
                       <span
                         key={pill}
-                        className="rounded-lg border border-fuchsia-400/20 bg-fuchsia-500/[0.07] px-2.5 py-1 text-xs font-medium text-fuchsia-100 whitespace-nowrap"
+                        className="rounded-full border border-[#E7E1D6] bg-[#FAF8F3] px-3 py-1 font-mono text-[11px] font-medium text-[#3D3832] whitespace-nowrap"
                       >
                         {pill}
                       </span>
@@ -487,15 +473,14 @@ export function CreativeChannelsSection() {
                   )}
                 </div>
 
-                {/* Primary Glowing CTA */}
                 <div className="mt-auto pt-6">
                   <a
                     href={SOCIAL_LINKS.instagram.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#EC4899] via-[#D946EF] to-[#8B5CF6] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(217,70,239,0.3)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_0_38px_rgba(217,70,239,0.48)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#11100E] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(31,28,24,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#332E28] active:scale-[0.97] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
                   >
-                    <InstagramIcon className="h-4 w-4" />
+                    <InstagramIcon className="h-4 w-4 text-[#C8B08A]" />
                     <span>Follow @tarakdevp</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -506,44 +491,38 @@ export function CreativeChannelsSection() {
             {/* RIGHT CARD — YOUTUBE (TARAK YT · @tarakyt-i9z) */}
             <SpotlightCard
               accent="cyan"
-              className="flex flex-col p-5 transition-all duration-200 hover:border-rose-400/45 hover:shadow-[0_0_38px_rgba(244,63,94,0.16)] sm:p-7"
+              className="flex flex-col p-5 transition-all duration-300 hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex h-full flex-col">
-                {/* Clean Top Row: Badge + Platform Label (Zero Awkward Cutoff) */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold tracking-[0.1em] text-rose-300/90 uppercase">
-                    YouTube · Motion &amp; Visual Production
+                  <span className="font-mono text-[10.5px] font-semibold tracking-[0.1em] text-[#8C6A36] uppercase">
+                    YouTube &middot; Motion &amp; Visual Production
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rose-400/35 bg-gradient-to-r from-rose-500/12 to-[#00F0FF]/10 px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-rose-100 uppercase whitespace-nowrap">
-                    <BadgeCheck
-                      className="h-3.5 w-3.5 shrink-0 text-rose-300"
-                      aria-hidden="true"
-                    />
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#1F5C46] uppercase whitespace-nowrap">
+                    <BadgeCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>ACTIVE CHANNEL</span>
                   </span>
                 </div>
 
-                {/* Unobstructed Channel Identity Row */}
                 <div className="mt-4 flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-rose-500/40 bg-gradient-to-br from-rose-500/20 via-red-500/15 to-[#00F0FF]/15 text-rose-400 shadow-[0_0_24px_rgba(244,63,94,0.22)]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E7E1D6] bg-[#FAF8F3] text-[#11100E]">
                     <YouTubeIcon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-[#11100E] sm:text-xl">
                       TARAK YT
                     </h3>
-                    <p className="text-xs font-medium text-slate-400">
-                      @tarakyt-i9z · 4K 60fps Motion
+                    <p className="text-xs font-medium text-[#3D3832]">
+                      @tarakyt-i9z &middot; 4K 60fps Motion
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                <p className="mt-4 text-sm leading-relaxed text-[#3D3832] sm:text-[15px]">
                   High-energy 4K 60fps motion production, beat-sync product
                   showcases &amp; high-contrast visual pacing for launch reels.
                 </p>
 
-                {/* 3 Compact Feature Pills */}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   {[
                     '4K 60fps Motion',
@@ -552,47 +531,43 @@ export function CreativeChannelsSection() {
                   ].map((pill) => (
                     <span
                       key={pill}
-                      className="rounded-lg border border-[#00F0FF]/20 bg-[#00F0FF]/[0.07] px-2.5 py-1 text-xs font-medium text-cyan-100 whitespace-nowrap"
+                      className="rounded-full border border-[#E7E1D6] bg-[#FAF8F3] px-3 py-1 font-mono text-[11px] font-medium text-[#3D3832] whitespace-nowrap"
                     >
                       {pill}
                     </span>
                   ))}
                 </div>
 
-                {/* Primary CTA */}
                 <div className="mt-auto pt-6">
                   <a
                     href={YOUTUBE_CHANNEL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF2A55] via-[#F43F5E] to-[#00F0FF] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(244,63,94,0.28)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_0_38px_rgba(0,240,255,0.36)] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#DDD5C7] bg-[#F7F4EE] px-6 py-3 text-sm font-semibold text-[#11100E] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8B08A] hover:bg-white active:scale-[0.97] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
                   >
-                    <YouTubeIcon className="h-4 w-4" />
+                    <YouTubeIcon className="h-4 w-4 text-[#8C6A36]" />
                     <span>Open YouTube Channel</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 text-[#8C6A36]" aria-hidden="true" />
                   </a>
                 </div>
               </div>
             </SpotlightCard>
           </div>
 
-          {/* AUTO-UPDATING YOUTUBE MOTION REELS SHOWCASE (MOBILE SWIPE + DESKTOP 4-COL) */}
+          {/* AUTO-UPDATING YOUTUBE MOTION REELS SHOWCASE */}
           <div className="mt-10 sm:mt-12">
-            {/* Minimal Single-Row Header */}
             <div className="mb-5 flex items-center justify-between gap-4">
               <div className="flex min-w-0 items-center gap-2.5">
-                <h3 className="truncate text-lg font-bold tracking-tight text-white sm:text-xl">
+                <h3 className="truncate font-display text-lg font-semibold tracking-tight text-[#11100E] sm:text-xl">
                   Latest Motion Reels
                 </h3>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-slate-200">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#1F5C46]">
                   <span
                     aria-hidden="true"
                     className={`h-1.5 w-1.5 rounded-full ${
                       feedStatus === 'live'
-                        ? 'animate-pulse bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]'
-                        : feedStatus === 'loading'
-                          ? 'animate-pulse bg-cyan-400'
-                          : 'bg-cyan-400/80'
+                        ? 'animate-pulse bg-[#1F5C46]'
+                        : 'bg-[#9A7D50]'
                     }`}
                   />
                   <span>Live</span>
@@ -600,7 +575,6 @@ export function CreativeChannelsSection() {
               </div>
 
               <div className="flex shrink-0 items-center gap-3">
-                {/* Subtle Desktop Carousel Arrows (only when > 4 uploads exist) */}
                 {feedStatus !== 'loading' && hasDesktopOverflow && (
                   <div className="hidden lg:flex items-center gap-1.5">
                     <button
@@ -610,7 +584,7 @@ export function CreativeChannelsSection() {
                       }
                       disabled={safeDesktopStart === 0}
                       aria-label="Previous reels"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white disabled:opacity-35 disabled:cursor-default cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD5C7] bg-white text-[#11100E] transition-colors hover:border-[#C8B08A] disabled:opacity-35 disabled:cursor-default cursor-pointer"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -623,7 +597,7 @@ export function CreativeChannelsSection() {
                       }
                       disabled={safeDesktopStart >= maxDesktopStart}
                       aria-label="Next reels"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white disabled:opacity-35 disabled:cursor-default cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD5C7] bg-white text-[#11100E] transition-colors hover:border-[#C8B08A] disabled:opacity-35 disabled:cursor-default cursor-pointer"
                     >
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -634,17 +608,16 @@ export function CreativeChannelsSection() {
                   href={YOUTUBE_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 transition-colors hover:text-[#00F0FF] whitespace-nowrap sm:text-sm"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#3D3832] transition-colors hover:text-[#11100E] whitespace-nowrap sm:text-sm"
                 >
                   <span>View all</span>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true">{'\u2197'}</span>
                 </a>
               </div>
             </div>
 
             {feedStatus === 'loading' ? (
               <>
-                {/* Mobile Horizontal Shimmer Skeleton */}
                 <div
                   aria-label="Loading latest motion reels"
                   className="no-scrollbar flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 lg:hidden"
@@ -652,14 +625,13 @@ export function CreativeChannelsSection() {
                   {[0, 1, 2, 3].map((idx) => (
                     <div
                       key={idx}
-                      className="aspect-[9/16] w-[62vw] max-w-[230px] shrink-0 snap-start overflow-hidden rounded-3xl border border-white/10 bg-[#0B1124]"
+                      className="aspect-[9/16] w-[62vw] max-w-[230px] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#E7E1D6] bg-[#EFECE4]"
                     >
-                      <div className="h-full w-full animate-pulse bg-gradient-to-b from-white/[0.06] via-white/[0.02] to-white/[0.06]" />
+                      <div className="h-full w-full animate-pulse bg-gradient-to-b from-white/50 via-transparent to-white/40" />
                     </div>
                   ))}
                 </div>
 
-                {/* Desktop 4-Column Shimmer Skeleton */}
                 <div
                   aria-hidden="true"
                   className="hidden lg:grid lg:grid-cols-4 lg:gap-5"
@@ -667,16 +639,15 @@ export function CreativeChannelsSection() {
                   {[0, 1, 2, 3].map((idx) => (
                     <div
                       key={idx}
-                      className="aspect-[9/16] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0B1124]"
+                      className="aspect-[9/16] w-full overflow-hidden rounded-3xl border border-[#E7E1D6] bg-[#EFECE4]"
                     >
-                      <div className="h-full w-full animate-pulse bg-gradient-to-b from-white/[0.06] via-white/[0.02] to-white/[0.06]" />
+                      <div className="h-full w-full animate-pulse bg-gradient-to-b from-white/50 via-transparent to-white/40" />
                     </div>
                   ))}
                 </div>
               </>
             ) : (
               <>
-                {/* Mobile (< 1024px): Smooth Horizontal Swipeable Carousel */}
                 <div className="no-scrollbar flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 lg:hidden">
                   {videos.slice(0, MAX_FEED_ITEMS).map((video) =>
                     renderReelCard(
@@ -686,7 +657,6 @@ export function CreativeChannelsSection() {
                   )}
                 </div>
 
-                {/* Desktop (>= 1024px): Crisp 4-Column Horizontal Grid */}
                 <div className="hidden lg:grid lg:grid-cols-4 lg:gap-5">
                   {desktopVideos.map((video) =>
                     renderReelCard(video, 'w-full'),
@@ -698,22 +668,21 @@ export function CreativeChannelsSection() {
         </motion.div>
       </div>
 
-      {/* Tight, Properly Proportioned 9:16 Theater Glass Modal */}
+      {/* 9:16 Theater Modal */}
       {activeVideo && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`Playing ${activeVideo.title}`}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#02040A]/84 p-4 backdrop-blur-xl"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#11100E]/60 p-4 backdrop-blur-md"
           onClick={() => setActiveVideo(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex w-[min(90vw,360px,calc((90vh-52px)*9/16))] flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#060914]/95 shadow-[0_24px_80px_rgba(0,0,0,0.88),0_0_36px_rgba(34,211,238,0.16)]"
+            className="flex w-[min(90vw,360px,calc((90vh-52px)*9/16))] flex-col overflow-hidden rounded-3xl border border-[#E7E1D6] bg-[#FFFDF9] shadow-[0_24px_80px_rgba(31,28,24,0.35)]"
           >
-            {/* Minimal Translucent Top Header Bar */}
-            <div className="flex items-center justify-between gap-2.5 border-b border-white/10 bg-black/50 px-3.5 py-2.5 backdrop-blur-md">
-              <h4 className="min-w-0 flex-1 truncate text-xs font-semibold text-white sm:text-[13px]">
+            <div className="flex items-center justify-between gap-2.5 border-b border-[#E7E1D6] bg-white px-3.5 py-2.5">
+              <h4 className="min-w-0 flex-1 truncate text-xs font-semibold text-[#11100E] sm:text-[13px]">
                 {activeVideo.title}
               </h4>
 
@@ -723,23 +692,22 @@ export function CreativeChannelsSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open on YouTube"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-white/12 bg-white/[0.06] px-2.5 text-[11px] font-medium text-slate-200 transition-colors hover:border-cyan-400/45 hover:text-white whitespace-nowrap"
+                  className="inline-flex h-8 items-center gap-1 rounded-full border border-[#DDD5C7] bg-[#F7F4EE] px-2.5 font-mono text-[11px] font-medium text-[#11100E] transition-colors hover:border-[#C8B08A] hover:bg-white whitespace-nowrap"
                 >
                   <span>YouTube</span>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true">{'\u2197'}</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => setActiveVideo(null)}
                   aria-label="Close video player"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-slate-200 transition-colors hover:border-white/30 hover:bg-white/[0.14] hover:text-white cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD5C7] bg-[#F7F4EE] text-[#11100E] transition-colors hover:border-[#C8B08A] hover:bg-white cursor-pointer"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Exact 9:16 Vertical Video Frame (Zero Wasted Black Space) */}
             <div className="relative aspect-[9/16] w-full bg-black">
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=1&rel=0&playsinline=1`}

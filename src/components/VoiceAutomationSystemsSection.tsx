@@ -149,24 +149,24 @@ export function VoiceAutomationSystemsSection({
   return (
     <section
       id="voice-automation"
-      className="relative scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-20 lg:py-24"
+      className="relative scroll-mt-24 border-t border-[#E7E1D6] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.06 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Section Header */}
           <div className="mb-10 max-w-3xl">
-            <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#38bdf8] uppercase sm:text-xs">
+            <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#8C6A36] uppercase sm:text-xs">
               24/7 VOICE AUTOMATION &bull; INBOUND &amp; OUTBOUND SYSTEMS
             </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-[-0.03em] text-white leading-[1.1] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2.5 font-display text-3xl font-semibold tracking-tight text-[#11100E] leading-[1.1] sm:text-4xl lg:text-5xl">
               Custom 24/7 Voice &amp; Sales Automation Systems
             </h2>
-            <p className="mt-3.5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+            <p className="mt-3.5 text-sm leading-relaxed text-[#3D3832] sm:text-[15px]">
               Real-time conversational voice systems (ElevenLabs &amp; neural
               voice engines) engineered with live CRM, calendar, and order-API
               integrations &mdash; replacing ₹2,00,000+/year in missed calls and
@@ -174,20 +174,20 @@ export function VoiceAutomationSystemsSection({
             </p>
           </div>
 
-          {/* 8 Dark Glassmorphic Voice System Cards */}
+          {/* 8 Pure White Editorial Voice System Cards */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {VOICE_AUTOMATION_SYSTEMS.map((system) => (
               <ObsidianServiceCard
                 key={system.id}
                 accent={system.badgeTone === 'violet' ? 'blue' : 'cyan'}
                 featured={system.featured}
-                className="flex h-full flex-col justify-between p-6"
+                className="flex h-full flex-col justify-between p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
               >
                 <div>
-                  {/* Top Meta Row: Waveform Icon + Category + Optional Badge */}
+                  {/* Top Meta Row */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/25 bg-[#38bdf8]/[0.08] text-[#38bdf8]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E1D6] bg-[#FAF8F3] text-[#8C6A36]">
                         <AudioWaveform
                           className="h-5 w-5"
                           strokeWidth={1.6}
@@ -195,17 +195,15 @@ export function VoiceAutomationSystemsSection({
                         />
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] font-semibold tracking-[0.13em] text-slate-400 uppercase">
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.13em] text-[#3D3832] uppercase">
                           {system.category}
                         </span>
                         {system.badge && (
                           <span
                             className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.12em] uppercase ${
                               system.badgeTone === 'emerald'
-                                ? 'border-emerald-400/35 bg-emerald-400/[0.1] text-emerald-300'
-                                : system.badgeTone === 'violet'
-                                  ? 'border-violet-400/40 bg-violet-500/[0.14] text-violet-200'
-                                  : 'border-[#38bdf8]/40 bg-[#38bdf8]/[0.12] text-[#7DD3FC]'
+                                ? 'border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] text-[#1F5C46]'
+                                : 'border-[#C8B08A]/50 bg-[#FAF8F3] text-[#8C6A36]'
                             }`}
                           >
                             {system.badge}
@@ -215,33 +213,33 @@ export function VoiceAutomationSystemsSection({
                     </div>
 
                     {/* Pricing Pill */}
-                    <div className="shrink-0 rounded-xl border border-white/[0.1] bg-[#05070B]/85 px-3 py-1.5 text-right tabular-nums">
-                      <div className="text-sm font-bold text-white sm:text-base">
+                    <div className="shrink-0 rounded-xl border border-[#E7E1D6] bg-[#FAF8F3] px-3 py-1.5 text-right tabular-nums">
+                      <div className="font-mono text-sm font-bold text-[#11100E] sm:text-base">
                         {system.price}
                       </div>
-                      <div className="font-mono text-[9px] tracking-[0.06em] text-slate-400 uppercase">
+                      <div className="font-mono text-[9px] tracking-[0.06em] text-[#3D3832] uppercase">
                         {system.billingLabel}
                       </div>
                     </div>
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="mt-4 text-lg font-bold tracking-[-0.02em] text-white sm:text-xl">
+                  <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-[#11100E] sm:text-xl">
                     {system.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3D3832]">
                     {system.description}
                   </p>
 
                   {/* 3 Checkmarks */}
-                  <ul className="mt-4 space-y-2 border-t border-white/[0.06] pt-4">
+                  <ul className="mt-4 space-y-2 border-t border-[#E7E1D6] pt-4">
                     {system.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-start gap-2.5 text-xs text-slate-300 sm:text-[13px]"
+                        className="flex items-start gap-2.5 text-xs text-[#3D3832] sm:text-[13px]"
                       >
                         <Check
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38bdf8]"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1F5C46]"
                           strokeWidth={2.25}
                           aria-hidden="true"
                         />
@@ -262,15 +260,17 @@ export function VoiceAutomationSystemsSection({
                         rate: `${system.price} (${system.billingLabel})`,
                       })
                     }
-                    className={`inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] ${
+                    className={`inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E] ${
                       system.featured
-                        ? 'bg-[#38bdf8] text-[#05070B] hover:bg-[#7dd3fc]'
-                        : 'border border-white/[0.1] bg-white/[0.03] text-slate-100 hover:border-[#38bdf8]/45 hover:bg-white/[0.06] hover:text-white'
+                        ? 'bg-[#11100E] text-white shadow-[0_8px_20px_rgba(31,28,24,0.12)] hover:bg-[#332E28]'
+                        : 'border border-[#DDD5C7] bg-[#F7F4EE] text-[#11100E] hover:border-[#C8B08A] hover:bg-white'
                     }`}
                   >
                     <span>Deploy System</span>
                     <ArrowRight
-                      className="h-3.5 w-3.5 shrink-0"
+                      className={`h-3.5 w-3.5 shrink-0 ${
+                        system.featured ? 'text-[#C8B08A]' : 'text-[#8C6A36]'
+                      }`}
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />

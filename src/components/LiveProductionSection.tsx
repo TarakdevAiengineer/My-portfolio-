@@ -50,35 +50,38 @@ export function LiveProductionSection({
   );
 
   return (
-    <section id="live-build" className="relative scroll-mt-24 py-16 sm:py-20 lg:py-24">
+    <section
+      id="live-build"
+      className="relative scroll-mt-24 border-t border-[#E7E1D6] py-16 sm:py-20 lg:py-24"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="mb-8 flex flex-col gap-2 sm:mb-10">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#00F0FF] uppercase">
+            <p className="font-mono text-xs font-medium tracking-[0.18em] text-[#8C6A36] uppercase">
               Production Web Platform
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#11100E] sm:text-4xl">
               Live System Architecture
             </h2>
           </div>
 
           <SpotlightCard accent="cyan" className="p-6 sm:p-8 lg:p-10">
-            {/* Header Row: Architecture Status Badge + Infrastructure Label */}
-            <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center sm:justify-between">
+            {/* Header Row */}
+            <div className="flex flex-col gap-4 border-b border-[#E7E1D6] pb-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold tracking-wider text-emerald-300 shadow-[0_0_18px_rgba(52,211,153,0.18)] whitespace-nowrap">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#1F5C46] whitespace-nowrap">
+                  <span className="h-2 w-2 rounded-full bg-[#1F5C46]" />
                   PRODUCTION BLUEPRINT
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2 text-xs text-slate-400">
-                <Cloud className="h-4 w-4 text-[#3B82F6]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 font-mono text-xs text-[#3D3832]">
+                <Cloud className="h-4 w-4 text-[#8C6A36]" aria-hidden="true" />
                 <span>Cloudflare Global Edge + Firebase</span>
               </div>
             </div>
@@ -86,10 +89,10 @@ export function LiveProductionSection({
             {/* Architecture Title & Description */}
             <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h3 className="font-display text-2xl font-semibold tracking-tight text-[#11100E] sm:text-3xl">
                   Serverless Edge &amp; Wallet Architecture
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-slate-300">
+                <p className="mt-3 text-base leading-relaxed text-[#3D3832]">
                   A production-tested serverless architecture engineered for high-volume
                   order routing, real-time Firestore wallet ledgers, automated Zap payment
                   gateway integration with instant wallet top-ups, full admin panel
@@ -103,9 +106,9 @@ export function LiveProductionSection({
                     <button
                       type="button"
                       onClick={() => onOpenCaseStudy(darkStarkProject)}
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-100 transition-colors hover:border-white/35 hover:bg-white/[0.08] hover:text-white cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#DDD5C7] bg-[#F7F4EE] px-5 py-2.5 text-xs font-semibold text-[#11100E] transition-all hover:border-[#C8B08A] hover:bg-white active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
                     >
-                      <Layers className="h-4 w-4 text-[#00F0FF]" aria-hidden="true" />
+                      <Layers className="h-4 w-4 text-[#8C6A36]" aria-hidden="true" />
                       <span>Case Study</span>
                     </button>
 
@@ -113,7 +116,7 @@ export function LiveProductionSection({
                       <button
                         type="button"
                         onClick={() => onOpenProjectDemo(darkStarkProject, 0, true)}
-                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#00F0FF]/35 bg-[#00F0FF]/[0.08] px-5 py-2.5 text-xs font-semibold text-[#00F0FF] transition-all duration-200 hover:border-[#00F0FF]/70 hover:bg-[#00F0FF]/15 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#11100E] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#332E28] active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E]"
                       >
                         <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                         <span>Watch Tour</span>
@@ -125,12 +128,12 @@ export function LiveProductionSection({
             </div>
 
             {/* Interactive Architecture Flow Diagram */}
-            <div className="mt-9 rounded-2xl border border-white/[0.08] bg-[#050812]/85 p-5 sm:p-6">
+            <div className="mt-9 rounded-2xl border border-[#E7E1D6] bg-[#FAF8F3] p-5 sm:p-6">
               <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-xs font-semibold tracking-[0.14em] text-slate-300 uppercase">
+                <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#11100E] uppercase">
                   Interactive System Architecture Pipeline
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[#3D3832]">
                   Select any node to inspect edge &amp; security boundaries
                 </span>
               </div>
@@ -147,16 +150,16 @@ export function LiveProductionSection({
                         type="button"
                         onClick={() => setActiveNodeId(node.id)}
                         aria-pressed={isActive}
-                        className={`group relative flex min-h-[44px] flex-col justify-between rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]/80 ${
+                        className={`group relative flex min-h-[44px] flex-col justify-between rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11100E] ${
                           isActive
-                            ? 'border-[#00F0FF]/60 bg-[#00F0FF]/[0.09] shadow-[0_0_24px_rgba(0,240,255,0.14)]'
-                            : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]'
+                            ? 'border-[#1F1C18] bg-[#11100E] text-white shadow-[0_10px_24px_rgba(31,28,24,0.14)]'
+                            : 'border-[#E7E1D6] bg-white text-[#11100E] hover:border-[#C8B08A]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`text-[11px] font-semibold tabular-nums ${
-                              isActive ? 'text-[#00F0FF]' : 'text-slate-500'
+                            className={`font-mono text-[11px] font-semibold tabular-nums ${
+                              isActive ? 'text-[#C8B08A]' : 'text-[#3D3832]'
                             }`}
                           >
                             {node.step}
@@ -164,18 +167,26 @@ export function LiveProductionSection({
                           <Icon
                             className={`h-4 w-4 transition-colors ${
                               isActive
-                                ? 'text-[#00F0FF]'
-                                : 'text-slate-400 group-hover:text-slate-200'
+                                ? 'text-[#C8B08A]'
+                                : 'text-[#8C6A36] group-hover:text-[#11100E]'
                             }`}
                             aria-hidden="true"
                           />
                         </div>
 
                         <div className="mt-3">
-                          <div className="text-sm font-semibold leading-snug text-white">
+                          <div
+                            className={`text-sm font-semibold leading-snug ${
+                              isActive ? 'text-white' : 'text-[#11100E]'
+                            }`}
+                          >
                             {node.title}
                           </div>
-                          <div className="mt-1 text-[11px] leading-snug text-[#00F0FF]/85">
+                          <div
+                            className={`mt-1 font-mono text-[11px] leading-snug ${
+                              isActive ? 'text-[#E7E1D6]' : 'text-[#8C6A36]'
+                            }`}
+                          >
                             {node.layer}
                           </div>
                         </div>
@@ -188,12 +199,12 @@ export function LiveProductionSection({
                           className="flex items-center justify-center py-0.5 lg:py-0"
                         >
                           <div className="hidden lg:flex items-center gap-0.5">
-                            <div className="relative h-px w-6 overflow-hidden bg-white/15">
-                              <div className="animate-flow-beam absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-transparent via-[#00F0FF] to-transparent" />
+                            <div className="relative h-px w-6 overflow-hidden bg-[#DDD5C7]">
+                              <div className="animate-flow-beam absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-transparent via-[#9A7D50] to-transparent" />
                             </div>
-                            <ArrowRight className="h-3.5 w-3.5 text-[#00F0FF]/70" />
+                            <ArrowRight className="h-3.5 w-3.5 text-[#8C6A36]" />
                           </div>
-                          <div className="flex lg:hidden items-center justify-center text-[#00F0FF]/65">
+                          <div className="flex lg:hidden items-center justify-center text-[#8C6A36]">
                             <ArrowRight className="h-4 w-4 rotate-90" />
                           </div>
                         </div>
@@ -204,26 +215,26 @@ export function LiveProductionSection({
               </div>
 
               {/* Active Node Telemetry Details */}
-              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/[0.07] pt-5 md:grid-cols-12 md:items-start">
+              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#E7E1D6] pt-5 md:grid-cols-12 md:items-start">
                 <div className="md:col-span-8">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="text-sm font-semibold text-white">
-                      {activeNode.title} · {activeNode.layer}
+                    <span className="font-display text-base font-semibold text-[#11100E]">
+                      {activeNode.title} &middot; {activeNode.layer}
                     </span>
-                    <span className="text-xs text-[#3B82F6]">
+                    <span className="font-mono text-xs text-[#8C6A36]">
                       {activeNode.protocol}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3D3832]">
                     {activeNode.summary}
                   </p>
                 </div>
 
-                <div className="md:col-span-4 md:border-l md:border-white/[0.08] md:pl-5">
-                  <div className="text-[11px] font-semibold tracking-wider text-emerald-300 uppercase">
+                <div className="md:col-span-4 md:border-l md:border-[#E7E1D6] md:pl-5">
+                  <div className="font-mono text-[11px] font-semibold tracking-wider text-[#1F5C46] uppercase">
                     Security Boundary
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#3D3832]">
                     {activeNode.securityNote}
                   </p>
                 </div>
@@ -235,7 +246,7 @@ export function LiveProductionSection({
               {LIVE_PLATFORM_TECH.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-lg border border-white/[0.09] bg-white/[0.03] px-3 py-1.5 text-xs text-slate-200 whitespace-nowrap"
+                  className="rounded-full border border-[#E7E1D6] bg-[#FAF8F3] px-3 py-1.5 font-mono text-xs text-[#3D3832] whitespace-nowrap"
                 >
                   {tech}
                 </span>

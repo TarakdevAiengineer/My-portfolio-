@@ -64,24 +64,24 @@ export function TemplatePreviewModal({
       role="dialog"
       aria-modal="true"
       aria-label={`${template.title} interactive website preview`}
-      className="fixed inset-0 z-[60] flex flex-col bg-[#03050C]/95 backdrop-blur-xl"
+      className="fixed inset-0 z-[60] flex flex-col bg-[#F7F4EE]/95 backdrop-blur-xl"
     >
       {/* Top Simulator Toolbar */}
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/12 bg-[#070B16]/95 px-3 py-2.5 sm:px-5 sm:py-3">
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#E7E1D6] bg-[#FFFDF9]/95 px-3 py-2.5 sm:px-5 sm:py-3">
         {/* Left: Website Blueprint Info */}
         <div className="min-w-0 flex-1 sm:flex-initial">
-          <div className="flex items-center gap-1.5 text-[11px] text-[#00F0FF]">
-            <span className="shrink-0 font-semibold uppercase">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#8C6A36]">
+            <span className="shrink-0 font-semibold uppercase tracking-[0.08em]">
               {tierMeta?.label ?? template.tier}
             </span>
-            <span aria-hidden="true" className="text-slate-600">
+            <span aria-hidden="true" className="text-[#C8B08A]">
               ·
             </span>
-            <span className="min-w-0 truncate text-slate-400">
+            <span className="min-w-0 truncate text-[#3D3832]">
               {template.niche}
             </span>
           </div>
-          <h3 className="truncate text-sm font-bold text-white sm:text-base">
+          <h3 className="truncate font-display text-base font-medium text-[#11100E] sm:text-lg">
             {template.title}
           </h3>
         </div>
@@ -90,16 +90,16 @@ export function TemplatePreviewModal({
         <div
           role="group"
           aria-label="Preview viewport size"
-          className="hidden items-center gap-1 rounded-xl border border-white/12 bg-[#04060C] p-1 md:flex"
+          className="hidden items-center gap-1 rounded-full border border-[#E7E1D6] bg-[#F7F4EE] p-1 md:flex"
         >
           <button
             type="button"
             onClick={() => setViewportMode('desktop')}
             aria-pressed={!isMobilePreview}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
               !isMobilePreview
-                ? 'bg-[#00F0FF] text-[#04060C] shadow-[0_0_16px_rgba(0,240,255,0.35)]'
-                : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                ? 'bg-[#11100E] text-white shadow-[0_4px_12px_rgba(31,28,24,0.16)]'
+                : 'text-[#3D3832] hover:bg-white hover:text-[#11100E]'
             }`}
           >
             <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,10 +110,10 @@ export function TemplatePreviewModal({
             type="button"
             onClick={() => setViewportMode('mobile')}
             aria-pressed={isMobilePreview}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
               isMobilePreview
-                ? 'bg-[#00F0FF] text-[#04060C] shadow-[0_0_16px_rgba(0,240,255,0.35)]'
-                : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                ? 'bg-[#11100E] text-white shadow-[0_4px_12px_rgba(31,28,24,0.16)]'
+                : 'text-[#3D3832] hover:bg-white hover:text-[#11100E]'
             }`}
           >
             <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -130,7 +130,7 @@ export function TemplatePreviewModal({
               setViewportMode((m) => (m === 'desktop' ? 'mobile' : 'desktop'))
             }
             aria-label={`Switch to ${isMobilePreview ? 'Desktop' : 'Mobile'} view`}
-            className="hidden h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-200 transition-colors hover:border-[#00F0FF]/50 hover:text-[#00F0FF] cursor-pointer sm:inline-flex md:hidden"
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-[#E7E1D6] bg-white text-[#3D3832] transition-colors hover:border-[#C8B08A] hover:text-[#11100E] cursor-pointer sm:inline-flex md:hidden"
           >
             {isMobilePreview ? (
               <Monitor className="h-4 w-4" aria-hidden="true" />
@@ -144,7 +144,7 @@ export function TemplatePreviewModal({
               href={template.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-[40px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#00F0FF]/50 hover:text-white sm:inline-flex whitespace-nowrap"
+              className="hidden min-h-[40px] items-center gap-1.5 rounded-full border border-[#DDD5C7] bg-[#F7F4EE] px-4 text-xs font-semibold text-[#11100E] transition-colors hover:border-[#C8B08A] hover:bg-white sm:inline-flex whitespace-nowrap"
             >
               <span>Open Website</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -154,7 +154,7 @@ export function TemplatePreviewModal({
           <button
             type="button"
             onClick={() => onRequestQuote(template)}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00F0FF] via-[#38BDF8] to-[#EC4899] px-3 text-xs font-bold text-[#04060C] shadow-[0_0_20px_rgba(0,240,255,0.3)] transition-all hover:brightness-110 cursor-pointer whitespace-nowrap sm:min-h-[40px] sm:px-4"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#11100E] px-3.5 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(31,28,24,0.16)] transition-all hover:bg-[#332E28] active:scale-[0.98] cursor-pointer whitespace-nowrap sm:min-h-[40px] sm:px-4"
           >
             <span className="sm:hidden">Get This</span>
             <span className="hidden sm:inline">Want This Design?</span>
@@ -165,7 +165,7 @@ export function TemplatePreviewModal({
             type="button"
             onClick={onClose}
             aria-label="Close website preview"
-            className="inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] text-xs font-semibold text-white transition-colors hover:border-rose-400/60 hover:bg-rose-500/20 cursor-pointer whitespace-nowrap sm:w-auto sm:px-3"
+            className="inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full border border-[#E7E1D6] bg-white text-xs font-semibold text-[#3D3832] transition-colors hover:border-[#C8B08A] hover:text-[#11100E] cursor-pointer whitespace-nowrap sm:w-auto sm:px-3.5"
           >
             <X className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Close</span>
@@ -174,13 +174,13 @@ export function TemplatePreviewModal({
       </div>
 
       {/* Interactive Website Viewport Canvas */}
-      <div className="relative flex-1 overflow-hidden bg-[#040711] p-0 sm:p-3">
+      <div className="relative flex-1 overflow-hidden bg-[#EFECE5] p-0 sm:p-3">
         <div
           ref={scrollContainerRef}
           className={`mx-auto h-full w-full overflow-y-auto overscroll-contain transition-all duration-300 ${
             isMobilePreview
               ? 'demo-viewport-mobile'
-              : 'max-w-[1440px] sm:rounded-3xl sm:border sm:border-white/12 sm:shadow-[0_24px_70px_rgba(0,0,0,0.85),0_0_44px_-18px_rgba(0,240,255,0.2)]'
+              : 'max-w-[1440px] sm:rounded-[24px] sm:border sm:border-[#DDD5C7] sm:shadow-[0_20px_60px_rgba(31,28,24,0.12)]'
           }`}
         >
           {template.liveUrl ? (
@@ -199,19 +199,19 @@ export function TemplatePreviewModal({
       </div>
 
       {/* Sleek Non-Intrusive Bottom Conversion Bar */}
-      <div className="relative shrink-0 border-t border-white/12 bg-[#070B16]/96 px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl sm:px-6 sm:py-3">
+      <div className="relative shrink-0 border-t border-[#E7E1D6] bg-[#FFFDF9]/96 px-4 py-2.5 backdrop-blur-xl sm:px-6 sm:py-3">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00F0FF]/50 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C8B08A]/55 to-transparent"
         />
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2.5 sm:flex-row">
-          <p className="text-center text-xs font-medium text-slate-200 sm:text-left sm:text-sm">
+          <p className="text-center text-xs font-medium text-[#3D3832] sm:text-left sm:text-sm">
             Want this exact website customized for your brand?
           </p>
           <button
             type="button"
             onClick={() => onRequestQuote(template)}
-            className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#00F0FF] via-[#38BDF8] to-[#8B5CF6] px-5 text-xs font-bold text-[#04060C] shadow-[0_0_26px_rgba(0,240,255,0.34),0_0_40px_-14px_rgba(139,92,246,0.36)] transition-all hover:brightness-110 cursor-pointer whitespace-nowrap sm:w-auto"
+            className="inline-flex min-h-[42px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#11100E] px-5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(31,28,24,0.16)] transition-all hover:bg-[#332E28] active:scale-[0.98] cursor-pointer whitespace-nowrap sm:w-auto"
           >
             <span>Yes, Build This For Me</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tarak-portfolio.pages.dev/sitemap.xml

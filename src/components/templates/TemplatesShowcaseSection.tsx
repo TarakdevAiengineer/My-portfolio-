@@ -56,32 +56,26 @@ export function TemplatesShowcaseSection() {
     <section
       id="templates"
       aria-labelledby="templates-heading"
-      className="relative scroll-mt-24 overflow-hidden border-t border-white/[0.06] py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden border-t border-[#E7E1D6] py-16 sm:py-24"
     >
-      {/* Subtle Slow-Breathing Ambient Section Aura */}
-      <div
-        aria-hidden="true"
-        className="section-ambient-aura pointer-events-none absolute top-24 left-1/2 -z-10 h-[440px] w-[min(92vw,900px)] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,240,255,0.075)_0%,rgba(99,102,241,0.065)_48%,transparent_76%)] blur-3xl"
-      />
-
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-[#00F0FF] uppercase sm:text-xs">
+          <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#8C6A36] uppercase sm:text-xs">
             Signature Websites
           </p>
           <h2
             id="templates-heading"
-            className="mt-2.5 text-3xl font-bold tracking-tight text-white leading-[1.12] sm:text-4xl lg:text-5xl"
+            className="mt-2.5 font-display text-3xl font-semibold tracking-tight text-[#11100E] leading-[1.12] sm:text-4xl lg:text-5xl"
           >
-            Choose Your Website Tier —{' '}
-            <span className="bg-gradient-to-r from-[#00F0FF] via-[#818CF8] to-[#EC4899] bg-clip-text text-transparent">
+            Choose Your Website Tier &mdash;{' '}
+            <span className="italic text-[#8C6A36]">
               Preview Live Before You Build
             </span>
           </h2>
-          <p className="mt-3.5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+          <p className="mt-3.5 text-sm leading-relaxed text-[#3D3832] sm:text-[15px]">
             Explore {TEMPLATE_CATALOG.length} interactive flagship websites directly inside this
-            portfolio—real shopping carts with promo codes, live booking slots
+            portfolio&mdash;real shopping carts with promo codes, live booking slots
             with an Admin panel, interactive Three.js 3D WebGL experiences, and
             executive AI dashboards.
           </p>
@@ -92,20 +86,20 @@ export function TemplatesShowcaseSection() {
           {SHOWCASE_METRICS.map((metric) => (
             <div
               key={metric.id}
-              className="liquid-glass rounded-2xl p-4 sm:p-5"
+              className="rounded-2xl border border-[#E7E1D6] bg-white p-4 shadow-[0_10px_30px_rgba(31,28,24,0.04)] sm:p-5"
             >
               <p
-                className={`text-2xl font-extrabold tabular-nums sm:text-3xl ${
+                className={`font-display text-2xl font-semibold tabular-nums sm:text-3xl ${
                   metric.accent === 'cyan'
-                    ? 'text-[#00F0FF]'
+                    ? 'text-[#1F5C46]'
                     : metric.accent === 'pink'
-                      ? 'text-[#EC4899]'
-                      : 'text-white'
+                      ? 'text-[#8C6A36]'
+                      : 'text-[#11100E]'
                 }`}
               >
                 {metric.value}
               </p>
-              <p className="mt-1 text-xs font-medium text-slate-400 sm:text-sm">
+              <p className="mt-1 text-xs font-medium text-[#3D3832] sm:text-sm">
                 {metric.label}
               </p>
             </div>
@@ -115,10 +109,10 @@ export function TemplatesShowcaseSection() {
         {/* Interactive Tier Filter Controls */}
         <div className="mt-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <h3 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            <h3 className="font-display text-xl font-semibold tracking-tight text-[#11100E] sm:text-2xl">
               Curated Website Collection
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-slate-400">
+            <p className="mt-1 text-sm leading-relaxed text-[#3D3832]">
               Click any design below to explore the full interactive experience
               on desktop or mobile.
             </p>
@@ -127,17 +121,17 @@ export function TemplatesShowcaseSection() {
           <div
             role="tablist"
             aria-label="Filter website designs by tier"
-            className="grid w-full grid-cols-4 items-center gap-1 rounded-full border border-white/10 bg-[#080D1B]/90 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-16px_rgba(0,0,0,0.8)] sm:inline-flex sm:w-auto sm:gap-1.5 sm:p-1.5"
+            className="grid w-full grid-cols-4 items-center gap-1 rounded-full border border-[#E7E1D6] bg-[#FFFDF9] p-1 shadow-[0_6px_18px_rgba(31,28,24,0.04)] sm:inline-flex sm:w-auto sm:gap-1.5 sm:p-1.5"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTier === 'all'}
               onClick={() => setActiveTier('all')}
-              className={`min-h-[38px] rounded-full px-2 text-center text-xs font-semibold transition-all cursor-pointer whitespace-nowrap sm:px-4 sm:text-sm ${
+              className={`min-h-[38px] rounded-full px-2 text-center text-xs font-semibold transition-all cursor-pointer active:scale-[0.97] whitespace-nowrap sm:px-4 sm:text-sm ${
                 activeTier === 'all'
-                  ? 'bg-gradient-to-r from-[#00F0FF] via-[#38BDF8] to-[#818CF8] text-[#04060C] shadow-[0_0_20px_rgba(0,240,255,0.3)]'
-                  : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                  ? 'bg-[#11100E] text-white shadow-sm'
+                  : 'text-[#3D3832] hover:bg-[#F7F4EE] hover:text-[#11100E]'
               }`}
             >
               <span>All</span>
@@ -161,14 +155,10 @@ export function TemplatesShowcaseSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTier(tier.id)}
-                  className={`min-h-[38px] rounded-full px-2 text-center text-xs font-semibold transition-all cursor-pointer whitespace-nowrap sm:px-4 sm:text-sm ${
+                  className={`min-h-[38px] rounded-full px-2 text-center text-xs font-semibold transition-all cursor-pointer active:scale-[0.97] whitespace-nowrap sm:px-4 sm:text-sm ${
                     active
-                      ? tier.accent === 'pink'
-                        ? 'bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-white shadow-[0_0_20px_rgba(168,85,247,0.36)]'
-                        : tier.accent === 'amber'
-                          ? 'bg-amber-400 text-[#04060C] shadow-[0_0_18px_rgba(251,191,36,0.32)]'
-                          : 'bg-gradient-to-r from-[#00F0FF] via-[#38BDF8] to-[#818CF8] text-[#04060C] shadow-[0_0_20px_rgba(0,240,255,0.3)]'
-                      : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                      ? 'bg-[#11100E] text-white shadow-sm'
+                      : 'text-[#3D3832] hover:bg-[#F7F4EE] hover:text-[#11100E]'
                   }`}
                 >
                   <span className="sm:hidden">{mobileShortLabel}</span>
@@ -203,29 +193,28 @@ export function TemplatesShowcaseSection() {
               <SpotlightCard
                 key={template.id}
                 accent={spotlightAccent}
-                className="flex flex-col overflow-hidden rounded-3xl p-0 transition-all duration-300 hover:-translate-y-1.5"
+                className="flex flex-col overflow-hidden rounded-3xl p-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
               >
                 {/* Visual Preview Surface */}
                 {template.isInteractive3D ? (
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/[0.1] bg-[#050814]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E7E1D6] bg-[#141210]">
                     <AetherCrystal3D variant="card" />
 
-                    {/* Bottom Scrim & Action Strip (zero backdrop-blur over WebGL) */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#04060C]/95 via-[#04060C]/45 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141210]/95 via-[#141210]/45 to-transparent"
                     />
                     <div className="pointer-events-none absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
-                      <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-slate-100 drop-shadow-sm">
+                      <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-[#FFFDF9] drop-shadow-sm">
                         {template.interactiveHighlight}
                       </span>
                       <button
                         type="button"
                         onClick={() => setPreviewTemplate(template)}
                         aria-label={`Explore interactive website design for ${template.title}`}
-                        className="pointer-events-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-[#00F0FF]/45 bg-[#050A18]/95 px-3 py-1 text-[11px] font-semibold text-[#00F0FF] shadow-[0_0_16px_rgba(0,240,255,0.22)] transition-transform duration-200 hover:scale-105 cursor-pointer whitespace-nowrap"
+                        className="pointer-events-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFDF9]/95 px-3 py-1 text-[11px] font-semibold text-[#11100E] shadow-sm transition-transform duration-200 hover:scale-105 cursor-pointer whitespace-nowrap"
                       >
-                        <Eye className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <Eye className="h-3 w-3 shrink-0 text-[#8C6A36]" aria-hidden="true" />
                         <span>Explore Design</span>
                       </button>
                     </div>
@@ -235,29 +224,29 @@ export function TemplatesShowcaseSection() {
                     type="button"
                     onClick={() => setPreviewTemplate(template)}
                     aria-label={`Explore interactive website design for ${template.title}`}
-                    className="group/thumb relative block aspect-[4/3] w-full overflow-hidden border-b border-white/[0.1] bg-[#070B16] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00F0FF]"
+                    className="group/thumb relative block aspect-[4/3] w-full overflow-hidden border-b border-[#E7E1D6] bg-[#EFECE4] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#11100E]"
                   >
                     <SafePhoto
                       src={template.previewImage ?? ''}
                       alt={`${template.title} — ${template.niche}`}
                       fallbackLabel={template.title}
-                      fallbackClassName="bg-[#0B1224] text-slate-200"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
+                      fallbackClassName="bg-[#EFECE4] text-[#11100E]"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/thumb:scale-105"
                     />
 
-                    {/* Strong Bottom Contrast Scrim */}
+                    {/* Bottom Contrast Scrim for White Caption over Photo */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04060C]/95 via-[#04060C]/35 to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1F1C18]/85 via-[#1F1C18]/20 to-transparent"
                     />
 
-                    {/* Bottom Interactive Preview Prompt — Zero Mobile Overlap */}
+                    {/* Bottom Interactive Preview Prompt */}
                     <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
-                      <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-slate-100 drop-shadow-sm">
+                      <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-[#FFFDF9] drop-shadow-sm">
                         {template.interactiveHighlight}
                       </span>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#04060C]/90 px-3 py-1 text-[11px] font-semibold text-[#00F0FF] ring-1 ring-[#00F0FF]/45 backdrop-blur-md transition-transform duration-200 group-hover/thumb:scale-105 whitespace-nowrap">
-                        <Eye className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFDF9]/95 px-3 py-1 text-[11px] font-semibold text-[#11100E] shadow-sm transition-transform duration-200 group-hover/thumb:scale-105 whitespace-nowrap">
+                        <Eye className="h-3 w-3 shrink-0 text-[#8C6A36]" aria-hidden="true" />
                         <span>Explore Design</span>
                       </span>
                     </div>
@@ -269,42 +258,34 @@ export function TemplatesShowcaseSection() {
                   {/* Clean Metadata Line */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-1.5 truncate text-xs">
-                      <span
-                        className={`shrink-0 font-semibold ${
-                          template.tier === 'super'
-                            ? 'text-[#EC4899]'
-                            : template.tier === 'dynamic'
-                              ? 'text-[#00F0FF]'
-                              : 'text-amber-300'
-                        }`}
-                      >
+                      <span className="shrink-0 font-mono text-[11px] font-semibold text-[#8C6A36]">
                         {tierMeta?.label ?? template.tier}
                       </span>
-                      <span aria-hidden="true" className="text-slate-600">
-                        ·
+                      <span aria-hidden="true" className="text-[#C8B08A]">
+                        &middot;
                       </span>
-                      <span className="min-w-0 truncate text-slate-400">
+                      <span className="min-w-0 truncate text-[#3D3832]">
                         {template.niche}
                       </span>
                     </div>
-                    <span className="shrink-0 text-sm font-bold text-white tabular-nums sm:text-base">
+                    <span className="shrink-0 font-mono text-sm font-semibold text-[#11100E] tabular-nums">
                       {displayPrice}
                     </span>
                   </div>
 
-                  <h4 className="mt-2 text-base font-semibold leading-snug tracking-tight text-white sm:text-lg">
+                  <h4 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight text-[#11100E]">
                     {template.title}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300/95">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3D3832]">
                     {template.summary}
                   </p>
 
                   {/* Feature List */}
-                  <ul className="mt-4 space-y-1.5 border-t border-white/[0.08] pt-3.5 text-xs text-slate-200/95 sm:text-[13px]">
+                  <ul className="mt-4 space-y-1.5 border-t border-[#E7E1D6] pt-3.5 text-xs text-[#3D3832] sm:text-[13px]">
                     {template.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
                         <Check
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00F0FF]"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1F5C46]"
                           aria-hidden="true"
                         />
                         <span>{feat}</span>
@@ -312,12 +293,12 @@ export function TemplatesShowcaseSection() {
                     ))}
                   </ul>
 
-                  {/* Client-Attracting Card Actions */}
+                  {/* Card Actions */}
                   <div className="mt-5 flex flex-col gap-2.5 pt-1">
                     <button
                       type="button"
                       onClick={() => setPreviewTemplate(template)}
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#0891B2] via-[#2563EB] to-[#8B5CF6] px-4 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_28px_-10px_rgba(0,240,255,0.38)] transition-all hover:brightness-110 cursor-pointer whitespace-nowrap sm:text-[13px]"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-[#11100E] px-4 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(31,28,24,0.12)] transition-all hover:bg-[#332E28] active:scale-[0.97] cursor-pointer whitespace-nowrap sm:text-[13px]"
                     >
                       <span>Explore This Website</span>
                       <ArrowUpRight
@@ -330,10 +311,10 @@ export function TemplatesShowcaseSection() {
                       type="button"
                       onClick={() => handleOpenTemplateQuote(template)}
                       aria-label={`Get ${template.title} customized for your brand`}
-                      className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-2xl border border-white/12 bg-white/[0.04] px-4 text-xs font-semibold text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all hover:border-[#00F0FF]/45 hover:bg-white/[0.08] hover:text-white cursor-pointer whitespace-nowrap sm:text-[13px]"
+                      className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full border border-[#DDD5C7] bg-[#F7F4EE] px-4 text-xs font-semibold text-[#11100E] transition-all hover:border-[#C8B08A] hover:bg-white active:scale-[0.97] cursor-pointer whitespace-nowrap sm:text-[13px]"
                     >
                       <MessageCircle
-                        className="h-3.5 w-3.5 shrink-0 text-[#00F0FF]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#1F5C46]"
                         aria-hidden="true"
                       />
                       <span>Want This Website?</span>
@@ -344,7 +325,6 @@ export function TemplatesShowcaseSection() {
             );
           })}
         </div>
-
       </div>
 
       {/* Full-Screen Interactive Website Preview Modal */}

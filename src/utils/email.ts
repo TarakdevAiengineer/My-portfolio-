@@ -1,11 +1,11 @@
 import { CONTACT_INFO } from '../data/portfolioData';
 
-export const HIRE_ME_EMAIL_SUBJECT = 'New Project Inquiry — TAARAK.DEV';
+export const HIRE_ME_EMAIL_SUBJECT = 'New Project Inquiry — TARAK.DEV';
 
 export const HIRE_ME_EMAIL_BODY = [
   'Hi Tarak,',
   '',
-  'I just explored TAARAK.DEV and would like to discuss a project:',
+  'I just explored TARAK.DEV and would like to discuss a project:',
   '',
   '- Project Type (Website / 3D / AI Assistant / SaaS):',
   '- Target Timeline:',
