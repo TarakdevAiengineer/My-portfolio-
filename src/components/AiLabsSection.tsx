@@ -8,6 +8,7 @@ import {
 import { formatTimestamp } from '../utils/youtube';
 import type { ServiceInquiryPreset } from './ContactSection';
 import { DarkStarkShowcaseCard } from './DarkStarkShowcaseCard';
+import { LabelTruthSpotlightCard } from './LabelTruthSpotlightCard';
 import { LocalityIndexSpotlightCard } from './LocalityIndexSpotlightCard';
 import { ObsidianPhoneFrame } from './ObsidianPhoneFrame';
 import { SpotlightCard } from './SpotlightCard';
@@ -270,6 +271,11 @@ export function AiLabsSection({
           {/* VERY TOP OF PROJECTS: Featured Civic Intelligence PWA — Locality */}
           <div className="mb-7">
             <LocalityIndexSpotlightCard onSelectInquiry={onSelectInquiry} />
+          </div>
+
+          {/* Featured Client-Side Forensic Scanner — LabelTruth */}
+          <div className="mb-7">
+            <LabelTruthSpotlightCard onSelectInquiry={onSelectInquiry} />
           </div>
 
           {/* Live Featured SaaS Build: Tarak Verse Voice Studio */}

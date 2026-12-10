@@ -34,7 +34,7 @@ export function VoiceStudioSpotlightCard({
             {/* Status Bar */}
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#3D3832] uppercase tabular-nums">
-                PROJECT 02
+                PROJECT 03
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-[#1F5C46]/25 bg-[#1F5C46]/[0.08] px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#1F5C46] uppercase whitespace-nowrap">
                 <span className="relative flex h-2 w-2 shrink-0">
